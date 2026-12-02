@@ -100,3 +100,33 @@ def test_privacy_guard_blocks_prod_field_values(monkeypatch):
 
     with pytest.raises(RuntimeError, match="LOG_FIELD_VALUES"):
         _enforce_privacy_settings()
+
+
+def test_prod_guard_rejects_default_or_short_api_key(monkeypatch):
+    import pytest
+
+    from app.main import _enforce_privacy_settings
+
+    monkeypatch.setattr("app.main.settings.APP_ENV", "production")
+    monkeypatch.setattr("app.main.settings.LOG_FIELD_VALUES", False)
+    for weak in ("development-secret", "", "short-key"):
+        monkeypatch.setattr("app.main.settings.INTERNAL_API_KEY", weak)
+        with pytest.raises(RuntimeError, match="INTERNAL_API_KEY"):
+            _enforce_privacy_settings()
+
+
+def test_prod_guard_accepts_strong_api_key(monkeypatch):
+    from app.main import _enforce_privacy_settings
+
+    monkeypatch.setattr("app.main.settings.APP_ENV", "production")
+    monkeypatch.setattr("app.main.settings.LOG_FIELD_VALUES", False)
+    monkeypatch.setattr("app.main.settings.INTERNAL_API_KEY", "x" * 32)
+    _enforce_privacy_settings()  # does not raise
+
+
+def test_dev_guard_allows_default_api_key(monkeypatch):
+    from app.main import _enforce_privacy_settings
+
+    monkeypatch.setattr("app.main.settings.APP_ENV", "development")
+    monkeypatch.setattr("app.main.settings.INTERNAL_API_KEY", "development-secret")
+    _enforce_privacy_settings()  # local dev unchanged

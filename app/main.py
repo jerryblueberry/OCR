@@ -20,13 +20,29 @@ from app.services.http_client import close_http_client
 logger = get_logger(__name__)
 
 
+_INSECURE_API_KEYS = {"", "development-secret", "changeme", "change-me"}
+_MIN_PROD_API_KEY_LEN = 16
+
+
 def _enforce_privacy_settings() -> None:
-    """Refuse to boot production with field-value logging enabled."""
+    """Refuse to boot production unsafely.
+
+    - field-value logging must be off (identity documents must not be logged)
+    - INTERNAL_API_KEY must not be the built-in default or a trivially short value
+    """
     env = (settings.APP_ENV or "development").strip().lower()
-    if env in {"production", "prod", "staging"} and settings.LOG_FIELD_VALUES:
+    if env not in {"production", "prod", "staging"}:
+        return
+    if settings.LOG_FIELD_VALUES:
         raise RuntimeError(
             f"LOG_FIELD_VALUES must be false when APP_ENV={env} "
             "(identity documents must not be logged)"
+        )
+    key = (settings.INTERNAL_API_KEY or "").strip()
+    if key.lower() in _INSECURE_API_KEYS or len(key) < _MIN_PROD_API_KEY_LEN:
+        raise RuntimeError(
+            f"INTERNAL_API_KEY must be a strong secret (>= {_MIN_PROD_API_KEY_LEN} chars, "
+            f"not the default) when APP_ENV={env}"
         )
 
 
