@@ -28,10 +28,16 @@ PG_PORT="${PG_PORT:-5433}"
 if ! port_open "$PG_PORT"; then
   command -v docker >/dev/null || fail "Postgres is not on :$PG_PORT and docker is not installed"
   if ! docker info >/dev/null 2>&1; then
-    log "Starting Docker Desktop..."
-    open -ga Docker || fail "Could not start Docker Desktop"
+    # Prefer OrbStack, then Docker Desktop. Whichever starts first is used.
+    runtime_app=""
+    for app in OrbStack Docker; do
+      if [ -d "/Applications/$app.app" ]; then runtime_app="$app"; break; fi
+    done
+    [ -n "$runtime_app" ] || fail "No Docker runtime found (install OrbStack or Docker Desktop)"
+    log "Starting $runtime_app..."
+    open -ga "$runtime_app" || fail "Could not start $runtime_app"
     for _ in $(seq 1 120); do docker info >/dev/null 2>&1 && break; sleep 1; done
-    docker info >/dev/null 2>&1 || fail "Docker did not become ready in 120s"
+    docker info >/dev/null 2>&1 || fail "$runtime_app did not become ready in 120s"
   fi
   log "Starting Postgres (docker compose up -d postgres)"
   docker compose up -d postgres >/dev/null
