@@ -1,0 +1,27 @@
+# Secrets and local state — never bake into the image
+.env
+.env.*
+!.env.example
+.dev.vars
+.wrangler/
+
+# Environments and caches
+.venv/
+.git/
+.pytest_cache/
+__pycache__/
+*.pyc
+node_modules/
+
+# Not needed at runtime (keeps the build context small and private)
+training_data/
+tmp/
+reports/
+uploads/
+samples/
+tests/
+docs/
+scripts/
+src/
+docker/
+*.md
