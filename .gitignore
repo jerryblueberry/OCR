@@ -1,5 +1,9 @@
 .env
+.dev.vars
 .venv/
+node_modules/
+.wrangler/
+worker-configuration.d.ts
 __pycache__/
 *.py[cod]
 .pytest_cache/

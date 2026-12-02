@@ -1,0 +1,43 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "aecuscare-ocr",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-02",
+  // Pin deploys to the intended Cloudflare account (not a secret).
+  "account_id": "fb99cd2eab8d58e6b5fa17a4408e7a69",
+  "observability": { "enabled": true },
+
+  // The FastAPI service runs in a container; the Durable Object controls it.
+  "containers": [
+    {
+      "class_name": "OcrContainer",
+      "scheduling_policy": "durable_object",
+      "images": { "base": { "dockerfile": "./Dockerfile" } }
+    }
+  ],
+  "durable_objects": {
+    "bindings": [{ "name": "OCR_CONTAINER", "class_name": "OcrContainer" }]
+  },
+  "exports": {
+    "OcrContainer": { "type": "durable-object", "storage": "sqlite" }
+  },
+
+  // Non-secret config, forwarded to the container (list lives in src/index.ts).
+  // Secrets (INTERNAL_API_KEY, DATABASE_URL, GROQ_API_KEY) are NOT here:
+  //   npm run secrets
+  "vars": {
+    "APP_ENV": "production",
+    "MAX_FILE_SIZE_MB": "15",
+    "ALLOWED_FILE_HOSTS": "res.cloudinary.com",
+    "ALLOWED_URL_PATH_PREFIXES": "",
+    "ENABLE_LOCAL_LLM": "false",
+    "LOCAL_LLM_PROVIDER": "groq",
+    "LLM_ELIGIBLE_DOCUMENT_TYPES": "*",
+    "ENABLE_LLM_RAG": "false",
+    "ENABLE_LLM_FIELD_REPAIR": "true",
+    "LOG_LEAN": "true",
+    "LOG_VERBOSE": "false",
+    "LOG_FIELD_VALUES": "false",
+    "RETENTION_DAYS": "90"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "aecuscare-ocr-edge",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Cloudflare Worker + Container edge for the AecusCare OCR FastAPI service",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "deploy:dry": "wrangler deploy --dry-run",
+    "types": "wrangler types",
+    "typecheck": "tsc --noEmit",
+    "secrets": "bash scripts/cf_set_secrets.sh",
+    "logs": "wrangler tail"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0",
+    "wrangler": "4.170.0"
+  }
+}
