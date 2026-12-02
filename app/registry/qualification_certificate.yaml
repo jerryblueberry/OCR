@@ -1,0 +1,98 @@
+document_type: qualification_certificate
+display_name: Education / Qualification Certificate
+title_phrases:
+  - certificate iii
+  - certificate iv
+  - diploma of
+  - bachelor of
+  - master of
+  - statement of attainment
+  - individual support
+  - disability
+  - university is hereby conferred
+  - having completed the required courses
+keywords:
+  "certificate iii": 4
+  "certificate iv": 4
+  "individual support": 5
+  "disability support": 4
+  chc33021: 6
+  chc43121: 6
+  "training.gov.au": 2
+  "registered training organisation": 2
+  bachelor: 5
+  "bachelor of": 6
+  "master of": 6
+  university: 3
+  conferred: 4
+  honours: 3
+  "hereby conferred": 5
+fields:
+  full_name:
+    type: person_name
+    required: true
+    labels:
+      - name
+      - student name
+      - this is to certify that
+      - awarded to
+      - graduate
+  qualification_title:
+    type: string
+    required: true
+    labels:
+      - qualification
+      - course
+      - degree of
+      - bachelor of
+      - master of
+      - diploma of
+      - conferred
+      - awarded
+  degree_level:
+    type: string
+    required: false
+    labels:
+      - degree level
+      - award level
+  qualification_code:
+    type: string
+    required: false
+    pattern: "CHC\\d{5}"
+    labels:
+      - qualification code
+      - national code
+      - course code
+  issuing_body:
+    type: string
+    required: false
+    labels:
+      - registered training organisation
+      - issued by
+      - rto
+      - university
+      - college
+  rto_number:
+    type: string
+    required: false
+    labels:
+      - rto code
+      - rto number
+  issue_date:
+    type: date
+    required: true
+    labels:
+      - date of issue
+      - issue date
+      - conferred
+      - dated
+  certificate_number:
+    type: string
+    required: false
+    labels:
+      - certificate number
+      - parchment number
+      - "No"
+validators:
+  - issue_not_future
+confidence_threshold: 0.80

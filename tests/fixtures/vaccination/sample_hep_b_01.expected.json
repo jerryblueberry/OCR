@@ -1,0 +1,14 @@
+{
+  "document_type": "vaccination",
+  "fields": {
+    "full_name": "Priya Nair",
+    "date_of_birth": "21/06/1992",
+    "vaccine_name": "ENGERIX-B",
+    "dose_number": "3",
+    "vaccination_date": "03/03/2024"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "scenario": "hep_b"
+  }
+}

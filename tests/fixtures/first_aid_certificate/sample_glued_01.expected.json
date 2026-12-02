@@ -1,0 +1,17 @@
+{
+  "document_type": "first_aid_certificate",
+  "fields": {
+    "full_name": "Steven Lee",
+    "unit_codes": [
+      "HLTAID009",
+      "HLTAID011"
+    ],
+    "issue_date": "30/04/2026",
+    "issuing_body": "Metro First Aid",
+    "certificate_number": "SOA-GLUE-301"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "scenario": "glued_units"
+  }
+}

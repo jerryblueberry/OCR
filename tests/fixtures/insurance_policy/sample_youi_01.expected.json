@@ -1,0 +1,25 @@
+{
+  "document_type": "insurance_policy",
+  "fields": {
+    "full_name": "Mr Joshua Mensah",
+    "policy_number": "YOU1122334455",
+    "cover_type": "Comprehensive",
+    "issue_date": "01/04/2026",
+    "expiry_date": "01/04/2027",
+    "vehicle_registration": "890 XYZ",
+    "vehicle_year": "2020",
+    "vehicle_description": "Kia Cerato",
+    "vehicle_usage": "Private",
+    "liability_limit": "$30 million",
+    "basic_excess": "$650",
+    "total_premium": "$701.20",
+    "issuing_body": "Youi",
+    "state_or_territory": "QLD",
+    "country": "Australia"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "issuer": "youi",
+    "scenario": "comprehensive_qld"
+  }
+}

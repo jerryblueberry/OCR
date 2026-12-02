@@ -1,0 +1,17 @@
+{
+  "document_type": "vevo",
+  "fields": {
+    "full_name": "Priya Date Of Birth Nair Given Names",
+    "date_of_birth": "21/06/1992",
+    "visa_subclass": "500",
+    "document_number": "5566778899001",
+    "expiry_date": "30/11/2027",
+    "visa_grant_number": "5566778899001",
+    "visa_status": "In effect",
+    "work_entitlements": "Limited hours"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "scenario": "student_500"
+  }
+}

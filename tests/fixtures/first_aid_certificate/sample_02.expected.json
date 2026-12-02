@@ -1,0 +1,18 @@
+{
+  "document_type": "first_aid_certificate",
+  "fields": {
+    "full_name": "Noah Williams",
+    "unit_codes": [
+      "HLTAID009",
+      "HLTAID011"
+    ],
+    "issue_date": "18/01/2025",
+    "issuing_body": "Adelaide Skills College",
+    "certificate_number": "SOA-99821"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "issuer": "adelaide_rto",
+    "scenario": "two_units"
+  }
+}

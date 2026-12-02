@@ -1,0 +1,24 @@
+{
+  "document_type": "insurance_policy",
+  "fields": {
+    "full_name": "Ms Maya Chen",
+    "policy_number": "RAC7788990011",
+    "cover_type": "Comprehensive",
+    "issue_date": "01/10/2026",
+    "expiry_date": "01/10/2027",
+    "vehicle_registration": "1XYZ",
+    "vehicle_year": "2021",
+    "vehicle_description": "Mazda CX-5",
+    "vehicle_usage": "Private",
+    "liability_limit": "$20 million",
+    "basic_excess": "$600",
+    "total_premium": "$912.40",
+    "issuing_body": "RAC Insurance",
+    "state_or_territory": "WA",
+    "country": "Australia"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "scenario": "rac_comprehensive"
+  }
+}

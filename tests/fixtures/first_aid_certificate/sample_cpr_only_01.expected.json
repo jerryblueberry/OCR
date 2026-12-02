@@ -1,0 +1,16 @@
+{
+  "document_type": "first_aid_certificate",
+  "fields": {
+    "full_name": "Liam Oconnor",
+    "unit_codes": [
+      "HLTAID009"
+    ],
+    "issue_date": "22/05/2025",
+    "issuing_body": "Metro First Aid",
+    "certificate_number": "SOA-CPR-220"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "scenario": "cpr_only"
+  }
+}

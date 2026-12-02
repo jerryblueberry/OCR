@@ -1,0 +1,16 @@
+{
+  "document_type": "qualification_certificate",
+  "fields": {
+    "full_name": "Sajan Koirala",
+    "qualification_title": "Bachelor of Computer Science (Honours)",
+    "degree_level": "Bachelor",
+    "certificate_number": "63290",
+    "issue_date": "22/11/2024",
+    "issuing_body": "UCSI University"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "issuer": "ucsi",
+    "scenario": "bachelor_conferred"
+  }
+}

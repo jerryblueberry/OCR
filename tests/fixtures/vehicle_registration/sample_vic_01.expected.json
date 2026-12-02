@@ -1,0 +1,17 @@
+{
+  "document_type": "vehicle_registration",
+  "fields": {
+    "full_name": "Alex Taylor",
+    "vehicle_registration": "1AB2CD",
+    "document_number": "1AB2CD",
+    "expiry_date": "01/12/2026",
+    "vehicle_description": "2016",
+    "state_or_territory": "VIC",
+    "vehicle_year": "2016"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "issuer": "vic",
+    "scenario": "vic_rego"
+  }
+}

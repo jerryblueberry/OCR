@@ -1,0 +1,17 @@
+{
+  "document_type": "liability_insurance",
+  "fields": {
+    "full_name": "Everyday Ability Network",
+    "policy_number": "HDI556677",
+    "cover_type": "Public liability",
+    "liability_limit": "$10000000",
+    "issue_date": "01/11/2026",
+    "expiry_date": "01/11/2027",
+    "issuing_body": "HDI",
+    "country": "Australia"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "scenario": "hdi_public"
+  }
+}

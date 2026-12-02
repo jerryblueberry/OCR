@@ -1,0 +1,16 @@
+{
+  "document_type": "first_aid_certificate",
+  "fields": {
+    "full_name": "Noah Williams",
+    "unit_codes": [
+      "HLTAID012"
+    ],
+    "issue_date": "02/02/2026",
+    "issuing_body": "Care Skills Australia",
+    "certificate_number": "SOA-EC-220"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "scenario": "education_care"
+  }
+}

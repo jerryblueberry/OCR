@@ -1,0 +1,9 @@
+{
+  "hinted_document_type": "drivers_licence",
+  "quality": "synthetic",
+  "meta": {
+    "issuer": "sa",
+    "scenario": "sa_licence"
+  },
+  "text": "SOUTH AUSTRALIA DRIVER LICENCE Service SA Name LENA ROSSI Date of Birth 09 Feb 1996 Licence Number S9988776 Licence Class C Date of Issue 09 Feb 2021 Date of Expiry 09 Feb 2029 Conditions None Address 2 King William Street ADELAIDE SA 5000"
+}

@@ -1,0 +1,85 @@
+document_type: vehicle_registration
+display_name: Vehicle Registration
+title_phrases:
+  - registration certificate
+  - certificate of registration
+  - vehicle registration
+keywords:
+  "certificate of registration": 10
+  "vehicle registration": 8
+  "registered operator": 6
+  "registration number": 5
+  "registration certificate": 6
+  "transport for nsw": 3
+  "department of transport": 3
+  rego: 4
+  "expiry date": 2
+  "vehicle identification": 3
+  vin: 3
+  # Avoid bare "registration" — it collides with WWCC registration cards.
+  "make": 1
+  "model": 1
+fields:
+  full_name:
+    type: person_name
+    required: false
+    normaliser: person_name
+    labels:
+      - registered operator
+      - owner
+      - name
+  vehicle_registration:
+    type: string
+    required: true
+    normaliser: document_number
+    labels:
+      - registration number
+      - plate
+      - rego
+    pattern: "[A-Z0-9]{5,8}"
+  document_number:
+    type: string
+    required: false
+    labels:
+      - registration number
+  vehicle_description:
+    type: string
+    required: false
+    labels:
+      - make
+      - model
+      - vehicle
+  vehicle_year:
+    type: string
+    required: false
+    labels:
+      - year
+      - year of manufacture
+  issue_date:
+    type: date
+    required: false
+    normaliser: date_au
+    labels:
+      - issue date
+      - commence
+  expiry_date:
+    type: date
+    required: true
+    normaliser: date_au
+    labels:
+      - expiry
+      - registration expiry
+      - valid to
+  state_or_territory:
+    type: state_or_territory
+    required: false
+    labels:
+      - state
+  country:
+    type: string
+    required: false
+    labels:
+      - australia
+validators:
+  - expiry_not_expired_soft
+confidence_threshold: 0.75

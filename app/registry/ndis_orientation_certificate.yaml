@@ -1,0 +1,78 @@
+document_type: ndis_orientation_certificate
+display_name: NDIS Worker Orientation Module
+title_phrases:
+  - ndis worker orientation module
+  - quality, safety and you
+  - supporting effective communication
+  - orientation module
+  - certificate of completion
+keywords:
+  "ndis worker orientation": 8
+  "quality, safety and you": 6
+  "orientation module": 4
+  "module completion": 3
+  "certificate of completion": 3
+  "date of completion": 3
+  "in recognition of your completion": 5
+fields:
+  full_name:
+    type: person_name
+    required: true
+    labels:
+      - name
+      - participant name
+      - this certifies that
+      - awarded to
+      - presented to
+  module_name:
+    type: string
+    required: true
+    labels:
+      - module
+      - course
+      - program
+      - quality, safety and you
+  completion_date:
+    type: date
+    required: true
+    labels:
+      - date of completion
+      - completion date
+      - date completed
+      - completed on
+  # Compatibility alias of completion_date.
+  issue_date:
+    type: date
+    required: false
+    derive: completion_date
+    labels:
+      - issue date
+      - completion date
+  certificate_number:
+    type: string
+    required: false
+    labels:
+      - certificate number
+      - certificate no
+      - reference
+  document_number:
+    type: string
+    required: false
+    derive: certificate_number
+    labels:
+      - certificate number
+      - document number
+  issuing_body:
+    type: string
+    required: false
+    labels:
+      - issued by
+      - certificate issued by
+  expiry_date:
+    type: date
+    required: false
+    labels:
+      - expiry date
+validators:
+  - issue_not_future
+confidence_threshold: 0.80

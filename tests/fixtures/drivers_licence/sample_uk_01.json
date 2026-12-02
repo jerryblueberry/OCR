@@ -1,0 +1,6 @@
+{
+  "text": "UNITED KINGDOM DRIVING LICENCE DVLA Name OLIVER SMITH Licence Number SMITH901015AB9CD Date of Birth 15 Oct 1990 Date of Issue 15 Oct 2018 Date of Expiry 15 Oct 2028",
+  "hinted_document_type": "drivers_licence",
+  "quality": "synthetic",
+  "meta": {"issuer": "dvla", "scenario": "uk_stub"}
+}

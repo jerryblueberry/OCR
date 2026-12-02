@@ -1,0 +1,9 @@
+{
+  "hinted_document_type": "vehicle_registration",
+  "quality": "synthetic",
+  "meta": {
+    "issuer": "vic",
+    "scenario": "vic_rego"
+  },
+  "text": "Certificate of Registration VicRoads\nRegistered operator Alex Taylor\nRegistration number 1AB2CD\nMake HONDA Model CIVIC Year 2016\nRegistration expiry 01 DEC 2026\nVictoria\n"
+}

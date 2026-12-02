@@ -1,0 +1,16 @@
+{
+  "document_type": "training_certificate",
+  "fields": {
+    "full_name": "Priya Nair",
+    "qualification_title": "Mental Health First Aid",
+    "certificate_number": "MHFA77821",
+    "document_number": "MHFA77821",
+    "issue_date": "14/04/2025",
+    "expiry_date": "14/04/2028",
+    "issuing_body": "Mental Health First Aid Australia"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "scenario": "mental_health_first_aid"
+  }
+}

@@ -1,0 +1,94 @@
+document_type: first_aid_certificate
+display_name: First Aid Certificate
+title_phrases:
+  - statement of attainment
+  - provide first aid
+  - certificate of completion
+  - provide cardiopulmonary resuscitation
+keywords:
+  "statement of attainment": 4
+  "provide first aid": 5
+  hltaid011: 6
+  hltaid009: 5
+  hltaid012: 5
+  hltaid010: 4
+  "registered training organisation": 2
+  cpr: 1
+fields:
+  full_name:
+    type: person_name
+    required: true
+    normaliser: person_name
+    labels:
+      - name
+      - student name
+      - awarded to
+      - this is to certify that
+    anchor:
+      labels:
+        - this is to certify that
+        - awarded to
+        - student name
+      direction: right
+  unit_codes:
+    type: list_unit_code
+    required: true
+    pattern: "HLTAID0\\d{2}"
+  unit_titles:
+    type: list_string
+    required: false
+    labels:
+      - provide first aid
+      - provide cardiopulmonary resuscitation
+  issue_date:
+    type: date
+    required: true
+    normaliser: date_au
+    labels:
+      - date issued
+      - issue date
+      - date of issue
+      - completed
+      - date of completion
+    anchor:
+      labels:
+        - date issued
+        - issue date
+      direction: right
+  expiry_date:
+    type: date
+    required: false
+    normaliser: date_au
+    derive: "issue_date + 36 months (first aid) / +12 months (CPR only)"
+  issuing_body:
+    type: string
+    required: false
+    labels:
+      - registered training organisation
+      - rto
+      - issued by
+      - training organisation
+    anchor:
+      label: registered training organisation
+      direction: below
+  rto_number:
+    type: string
+    required: false
+    normaliser: document_number
+    labels:
+      - rto code
+      - rto number
+      - national provider number
+  certificate_number:
+    type: string
+    required: false
+    normaliser: document_number
+    labels:
+      - certificate number
+      - certificate no
+      - document number
+validators:
+  - expiry_after_issue
+  - issue_not_future
+confidence_threshold: 0.80
+

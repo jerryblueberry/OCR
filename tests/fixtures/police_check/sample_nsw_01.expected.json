@@ -1,0 +1,16 @@
+{
+  "document_type": "police_check",
+  "fields": {
+    "full_name": "Steven Lee",
+    "date_of_birth": "19/03/1991",
+    "document_number": "NSWPC998877",
+    "afp_reference": "National",
+    "issue_date": "21/06/2025",
+    "issuing_body": "NSW Police Force",
+    "state_or_territory": "NSW"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "scenario": "nsw_npc"
+  }
+}

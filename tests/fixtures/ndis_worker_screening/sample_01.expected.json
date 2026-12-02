@@ -1,0 +1,14 @@
+{
+  "document_type": "ndis_worker_screening",
+  "fields": {
+    "full_name": "Alex Worker",
+    "date_of_birth": "12/01/1990",
+    "worker_screening_id": "NDIS998877",
+    "document_number": "NDIS998877",
+    "issue_date": "01/02/2024",
+    "expiry_date": "01/02/2029",
+    "state_or_territory": "NSW",
+    "issuing_body": "NDIS Worker Screening Unit"
+  },
+  "quality": "synthetic"
+}

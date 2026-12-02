@@ -1,0 +1,25 @@
+{
+  "document_type": "insurance_policy",
+  "fields": {
+    "full_name": "Mr Daniel Okoro",
+    "policy_number": "AAMI11223344",
+    "cover_type": "Comprehensive",
+    "issue_date": "10/02/2026",
+    "expiry_date": "10/02/2027",
+    "vehicle_registration": "VIC 456",
+    "vehicle_year": "2015",
+    "vehicle_description": "Hyundai i30",
+    "vehicle_usage": "Private",
+    "liability_limit": "$25 million",
+    "basic_excess": "$750",
+    "total_premium": "$964.10",
+    "issuing_body": "AAMI",
+    "state_or_territory": "VIC",
+    "country": "Australia"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "issuer": "aami",
+    "scenario": "comprehensive_vic"
+  }
+}

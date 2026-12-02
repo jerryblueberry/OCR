@@ -1,0 +1,17 @@
+{
+  "document_type": "drivers_licence",
+  "fields": {
+    "full_name": "Grace Mwangi Kalui",
+    "date_of_birth": "14/03/1990",
+    "document_number": "DL-7340268",
+    "issue_date": "27/02/2023",
+    "expiry_date": "27/02/2026",
+    "country": "Kenya",
+    "county_or_region": "Uasin Gishu",
+    "issuing_body": "NTSA",
+    "national_id_number": "30158427",
+    "blood_group": "B+",
+    "gender": "FEMALE"
+  },
+  "quality": "synthetic"
+}

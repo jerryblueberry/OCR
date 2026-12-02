@@ -1,0 +1,19 @@
+{
+  "document_type": "passport",
+  "fields": {
+    "full_name": "Williams Given Names Noah James Nationality Australian",
+    "passport_number": "PB7654321",
+    "document_number": "PB7654321",
+    "nationality": "AUSTRALIAN",
+    "country": "Australia",
+    "date_of_birth": "05/05/1985",
+    "issue_date": "20/07/2020",
+    "expiry_date": "20/07/2030",
+    "sex": "M"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "issuer": "australia",
+    "scenario": "male_passport"
+  }
+}

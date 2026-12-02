@@ -1,0 +1,75 @@
+document_type: training_certificate
+display_name: Training / Short Course Certificate
+title_phrases:
+  - certificate of completion
+  - manual handling
+  - medication administration
+  - infection control
+  - mental health first aid
+keywords:
+  "certificate of completion": 5
+  "manual handling": 6
+  "medication administration": 6
+  "infection control": 6
+  "mental health first aid": 7
+  "food safety": 4
+  "hand hygiene": 3
+  "short course": 3
+fields:
+  full_name:
+    type: person_name
+    required: true
+    normaliser: person_name
+    labels:
+      - name
+      - awarded to
+      - this is to certify that
+      - participant
+  qualification_title:
+    type: string
+    required: true
+    labels:
+      - course
+      - unit
+      - module
+      - training
+  issue_date:
+    type: date
+    required: true
+    normaliser: date_au
+    labels:
+      - date
+      - completed
+      - issue date
+      - date of completion
+  expiry_date:
+    type: date
+    required: false
+    normaliser: date_au
+    labels:
+      - expiry
+      - valid until
+  issuing_body:
+    type: string
+    required: false
+    labels:
+      - issued by
+      - provider
+      - rto
+      - organisation
+  certificate_number:
+    type: string
+    required: false
+    normaliser: document_number
+    labels:
+      - certificate number
+      - certificate no
+  document_number:
+    type: string
+    required: false
+    labels:
+      - certificate number
+validators:
+  - issue_not_future
+  - expiry_after_issue
+confidence_threshold: 0.75

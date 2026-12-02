@@ -1,0 +1,21 @@
+{
+  "document_type": "visa_grant",
+  "fields": {
+    "full_name": "Emma White",
+    "date_of_birth": "11/01/1997",
+    "visa_subclass": "on 20 May 2025. Application",
+    "visa_grant_number": "2233445566778",
+    "document_number": "2233445566778",
+    "grant_date": "20/05/2025",
+    "passport_number": "PA4455667",
+    "passport_country": "United Kingdom",
+    "application_id": "776655443",
+    "visa_conditions": [
+      "8501"
+    ]
+  },
+  "quality": "synthetic",
+  "meta": {
+    "scenario": "partner_820"
+  }
+}

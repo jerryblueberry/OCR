@@ -1,0 +1,80 @@
+document_type: passport
+display_name: Passport
+title_phrases:
+  - passport
+  - travel document
+keywords:
+  passport: 8
+  "travel document": 5
+  "passport no": 4
+  nationality: 2
+  "date of expiry": 2
+  mrz: 2
+fields:
+  full_name:
+    type: person_name
+    required: true
+    normaliser: person_name
+    labels:
+      - surname
+      - given names
+      - name
+  date_of_birth:
+    type: date
+    required: false
+    normaliser: date_au
+    labels:
+      - date of birth
+      - dob
+  passport_number:
+    type: string
+    required: true
+    normaliser: document_number
+    labels:
+      - passport no
+      - passport number
+      - document no
+    pattern: "[A-Z0-9]{6,12}"
+  document_number:
+    type: string
+    required: false
+    normaliser: document_number
+    labels:
+      - passport no
+  nationality:
+    type: string
+    required: false
+    labels:
+      - nationality
+      - nationalite
+  country:
+    type: string
+    required: false
+    labels:
+      - issuing state
+      - country
+  sex:
+    type: string
+    required: false
+    labels:
+      - sex
+      - gender
+  issue_date:
+    type: date
+    required: false
+    normaliser: date_au
+    labels:
+      - date of issue
+      - issued
+  expiry_date:
+    type: date
+    required: true
+    normaliser: date_au
+    labels:
+      - date of expiry
+      - expiry
+validators:
+  - expiry_not_expired_soft
+  - dob_plausible
+  - expiry_after_issue
+confidence_threshold: 0.75

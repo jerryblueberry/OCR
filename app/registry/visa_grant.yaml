@@ -1,0 +1,169 @@
+document_type: visa_grant
+display_name: Visa Grant Notice
+title_phrases:
+  - visa grant number
+  - student (subclass 500)
+  - we have granted you
+  - visa entitlement verification online
+  - department of home affairs
+keywords:
+  "visa grant number": 8
+  "subclass 500": 6
+  "department of home affairs": 5
+  "vevo": 4
+  "visa conditions": 3
+  "application id": 3
+  "transaction reference number": 4
+  "must not arrive after": 4
+  "length of stay": 3
+  granted: 2
+fields:
+  full_name:
+    type: person_name
+    required: true
+    labels:
+      - name
+      - dear
+  date_of_birth:
+    type: date
+    required: false
+    labels:
+      - date of birth
+      - dob
+  visa_subclass:
+    type: string
+    required: true
+    labels:
+      - visa
+      - subclass
+      - student (subclass
+  status_outcome:
+    type: string
+    required: true
+    labels:
+      - application status
+      - status
+      - granted
+  grant_date:
+    type: date
+    required: true
+    labels:
+      - date of grant
+      - grant date
+      - granted you
+  expiry_date:
+    type: date
+    required: false
+    labels:
+      - length of stay
+      - stay until
+      - must not arrive after
+  must_not_arrive_after:
+    type: date
+    required: false
+    labels:
+      - must not arrive after
+  visa_grant_number:
+    type: string
+    required: true
+    labels:
+      - visa grant number
+      - grant number
+    pattern: "[0-9]{8,16}"
+  # Compatibility alias of visa_grant_number for generic clients.
+  document_number:
+    type: string
+    required: false
+    derive: visa_grant_number
+    labels:
+      - visa grant number
+  passport_number:
+    type: string
+    required: false
+    labels:
+      - passport
+      - travel document number
+      - passport number
+    pattern: "[A-Z0-9]{6,12}"
+  passport_country:
+    type: string
+    required: false
+    labels:
+      - passport country
+      - travel document country
+  application_id:
+    type: string
+    required: false
+    labels:
+      - application id
+      - application number
+    pattern: "[0-9]{6,16}"
+  transaction_reference:
+    type: string
+    required: false
+    labels:
+      - transaction reference number
+      - transaction reference
+    pattern: "[A-Z0-9]{6,20}"
+  travel_facility:
+    type: string
+    required: false
+    labels:
+      - travel
+      - multiple entries
+  sector:
+    type: string
+    required: false
+    labels:
+      - sector
+      - higher education
+  visa_conditions:
+    type: list_string
+    required: false
+    labels:
+      - visa conditions
+      - "8105"
+      - "8202"
+      - "8501"
+  issuing_body:
+    type: string
+    required: false
+    labels:
+      - department of home affairs
+      - home affairs
+  country:
+    type: string
+    required: false
+    labels:
+      - australia
+  sent_on:
+    type: date
+    required: false
+    labels:
+      - sent on
+      - sent
+validators:
+  - expiry_after_issue
+  - dob_plausible
+confidence_threshold: 0.80
+recovery:
+  triggers:
+    - visa grant number
+    - department of home affairs
+    - subclass
+    - vevo
+  fields:
+    visa_grant_number:
+      strategies:
+        - name: token_match
+          psm: 7
+          pattern: "^[0-9]{8,16}$"
+          preprocess: [clahe]
+      max_attempts: 2
+    passport_number:
+      strategies:
+        - name: token_match
+          psm: 7
+          pattern: "^[A-Z0-9]{6,12}$"
+          preprocess: [clahe]
+      max_attempts: 2

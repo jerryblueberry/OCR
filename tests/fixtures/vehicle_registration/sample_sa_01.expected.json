@@ -1,0 +1,17 @@
+{
+  "document_type": "vehicle_registration",
+  "fields": {
+    "full_name": "Joshua Mensah",
+    "vehicle_registration": "S998ABC",
+    "document_number": "S998ABC",
+    "expiry_date": "22/08/2027",
+    "vehicle_description": "2018",
+    "state_or_territory": "SA",
+    "country": "Australia",
+    "vehicle_year": "2018"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "scenario": "sa_rego"
+  }
+}

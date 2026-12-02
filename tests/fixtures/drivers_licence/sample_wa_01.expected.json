@@ -1,0 +1,19 @@
+{
+  "document_type": "drivers_licence",
+  "fields": {
+    "full_name": "Maya Chen",
+    "date_of_birth": "03/11/1994",
+    "document_number": "55667788",
+    "licence_class": "C",
+    "expiry_date": "03/11/2030",
+    "country": "Australia",
+    "state_or_territory": "WA",
+    "conditions": "Automatic transmission only",
+    "issuing_body": "DoT Western Australia"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "issuer": "wa_dot",
+    "scenario": "conditions_phrase"
+  }
+}

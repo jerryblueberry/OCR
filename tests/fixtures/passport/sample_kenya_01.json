@@ -1,0 +1,9 @@
+{
+  "hinted_document_type": "passport",
+  "quality": "synthetic",
+  "meta": {
+    "issuer": "kenya",
+    "scenario": "foreign_passport"
+  },
+  "text": "REPUBLIC OF KENYA PASSPORT\nPassport No AK1234567\nSurname WANGARI\nGiven names GRACE ACHIENG\nNationality KENYAN\nDate of birth 15 JUN 1991\nSex F\nDate of issue 10 MAR 2021\nDate of expiry 10 MAR 2031\n"
+}

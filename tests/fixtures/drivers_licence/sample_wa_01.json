@@ -1,0 +1,6 @@
+{
+  "text": "WESTERN AUSTRALIA DRIVER LICENCE Department of Transport Name MAYA CHEN Date of Birth 03/11/1994 Licence Number 55667788 Licence Class C Date of Expiry 03/11/2030 Conditions Automatic transmission only Address 88 Hay Street PERTH WA 6000",
+  "hinted_document_type": "drivers_licence",
+  "quality": "synthetic",
+  "meta": {"issuer": "wa_dot", "scenario": "conditions_phrase"}
+}

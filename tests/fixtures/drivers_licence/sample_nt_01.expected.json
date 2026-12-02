@@ -1,0 +1,18 @@
+{
+  "document_type": "drivers_licence",
+  "fields": {
+    "full_name": "Jack Thompson",
+    "date_of_birth": "28/09/1988",
+    "document_number": "77889900",
+    "licence_class": "C",
+    "expiry_date": "28/09/2029",
+    "country": "Australia",
+    "state_or_territory": "NT",
+    "conditions": "None",
+    "issuing_body": "MVR Northern Territory"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "scenario": "nt_licence"
+  }
+}

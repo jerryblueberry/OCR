@@ -1,0 +1,17 @@
+{
+  "document_type": "vevo",
+  "fields": {
+    "full_name": "Maya Date Of Birth Chen Given Names",
+    "date_of_birth": "03/11/1994",
+    "visa_subclass": "010",
+    "document_number": "1122003344556",
+    "expiry_date": "15/12/2026",
+    "visa_grant_number": "1122003344556",
+    "visa_status": "In effect",
+    "work_entitlements": "Unlimited"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "scenario": "bridging_a"
+  }
+}

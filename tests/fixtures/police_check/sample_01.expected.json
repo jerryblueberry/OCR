@@ -1,0 +1,12 @@
+{
+  "document_type": "police_check",
+  "fields": {
+    "full_name": "Taylor Check",
+    "date_of_birth": "03/03/1988",
+    "document_number": "NPC445566",
+    "afp_reference": "National",
+    "issue_date": "10/04/2025",
+    "issuing_body": "Australian Criminal Intelligence Commission"
+  },
+  "quality": "synthetic"
+}

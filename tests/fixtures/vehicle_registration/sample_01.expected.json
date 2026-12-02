@@ -1,0 +1,14 @@
+{
+  "document_type": "vehicle_registration",
+  "fields": {
+    "full_name": "Jane Doe",
+    "vehicle_registration": "1ABC123",
+    "document_number": "1ABC123",
+    "expiry_date": "30/06/2027",
+    "vehicle_description": "2018",
+    "state_or_territory": "WA",
+    "country": "Australia",
+    "vehicle_year": "2018"
+  },
+  "quality": "synthetic"
+}

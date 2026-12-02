@@ -1,0 +1,25 @@
+{
+  "document_type": "cv",
+  "fields": {
+    "full_name": "Joshua Mensah",
+    "email": "j.mensah@example.test",
+    "phone": "0412 555 804",
+    "location": "Logan, QLD",
+    "skills": [
+      "Personal care",
+      "Mobility assistance",
+      "Infection control",
+      "Written communication",
+      "Team collaboration"
+    ],
+    "languages": [
+      "English",
+      "Twi"
+    ],
+    "country": "Australia",
+    "availability": "Casual; evenings and weekends"
+  },
+  "quality": "synthetic",
+  "work_experience_min": 1,
+  "education_min": 2
+}

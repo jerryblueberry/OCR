@@ -1,0 +1,14 @@
+{
+  "document_type": "cv",
+  "fields": {
+    "full_name": "Priya Shah",
+    "email": "priya.shah@example.com",
+    "phone": "+977 9861816233",
+    "languages": [
+      "English"
+    ]
+  },
+  "quality": "synthetic",
+  "work_experience_min": 1,
+  "education_min": 1
+}

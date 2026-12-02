@@ -1,0 +1,22 @@
+{
+  "document_type": "visa_grant",
+  "fields": {
+    "full_name": "Grace Wangari",
+    "date_of_birth": "15/06/1991",
+    "visa_subclass": "Temporary Graduate (subclass 485)",
+    "visa_grant_number": "1122334455667",
+    "document_number": "1122334455667",
+    "grant_date": "05/01/2026",
+    "expiry_date": "05/01/2028",
+    "passport_number": "AK1234567",
+    "passport_country": "Kenya",
+    "application_id": "998877661",
+    "visa_conditions": [
+      "8501"
+    ]
+  },
+  "quality": "synthetic",
+  "meta": {
+    "scenario": "graduate_485"
+  }
+}

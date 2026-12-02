@@ -1,0 +1,18 @@
+{
+  "document_type": "vevo",
+  "fields": {
+    "full_name": "Daniel Date Of Birth Okoro Given Names",
+    "date_of_birth": "04/04/1990",
+    "visa_subclass": "482",
+    "document_number": "0987654321098",
+    "expiry_date": "12/03/2028",
+    "visa_grant_number": "0987654321098",
+    "visa_status": "In effect",
+    "work_entitlements": "Unlimited hours"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "issuer": "vevo",
+    "scenario": "482_unlimited"
+  }
+}

@@ -1,0 +1,223 @@
+document_type: drivers_licence
+display_name: Driving Licence
+title_phrases:
+  - driving licence
+  - driving license
+  - driver licence
+  - drivers licence
+  - driver license
+  - drivers license
+keywords:
+  "driver licence": 5
+  "drivers licence": 5
+  "driving licence": 6
+  "driving license": 6
+  "driver license": 5
+  "republic of kenya": 6
+  "licence class": 3
+  "license class": 3
+  "licence number": 3
+  "date of expiry": 2
+  "national id": 3
+  "dl-": 4
+fields:
+  full_name:
+    type: person_name
+    required: true
+    labels:
+      - name
+      - other names
+      - surname
+  date_of_birth:
+    type: date
+    required: false
+    labels:
+      - date of birth
+      - dob
+      - born
+  document_number:
+    type: string
+    required: true
+    labels:
+      - licence number
+      - license number
+      - licence no
+      - dl
+  national_id_number:
+    type: string
+    required: false
+    labels:
+      - national id
+      - national id-no
+      - id no
+      - id number
+  blood_group:
+    type: string
+    required: false
+    labels:
+      - blood group
+      - blood type
+  gender:
+    type: string
+    required: false
+    labels:
+      - sex
+      - gender
+      - male
+      - female
+  licence_class:
+    type: string
+    required: false
+    labels:
+      - licence class
+      - class
+      - classes
+  issue_date:
+    type: date
+    required: false
+    labels:
+      - date of issue
+      - issue date
+      - issued
+  expiry_date:
+    type: date
+    required: true
+    labels:
+      - expiry date
+      - date of expiry
+      - expires
+  country:
+    type: string
+    required: false
+    labels:
+      - country
+      - republic of
+  state_or_territory:
+    type: state_or_territory
+    required: false
+    labels:
+      - state
+      - new south wales
+      - victoria
+      - queensland
+      - western australia
+  county_or_region:
+    type: string
+    required: false
+    labels:
+      - county of residence
+      - county
+      - residence
+  conditions:
+    type: string
+    required: false
+    labels:
+      - conditions
+      - condition
+      - restrictions
+  issuing_body:
+    type: string
+    required: false
+    labels:
+      - issuing authority
+      - issued by
+      - transport for
+      - ntsa
+      - dvla
+validators:
+  - expiry_not_expired_soft
+  - dob_plausible
+confidence_threshold: 0.75
+country_profile: AU
+variants:
+  - id: kenya_dl
+    display_name: Kenya Driving Licence
+    country_profile: KE
+    fingerprints:
+      - "republic of kenya"
+      - "jamhuri ya kenya"
+      - "national id"
+      - "county of residence"
+    fields:
+      document_number:
+        labels:
+          - licence no
+          - dl
+        pattern: "(?i)^DL[- ]?[0-9]{5,10}$"
+      national_id_number:
+        labels:
+          - national id
+          - id no
+        pattern: "^[0-9]{6,10}$"
+      county_or_region:
+        labels:
+          - county of residence
+          - county
+      country:
+        labels:
+          - kenya
+      issuing_body:
+        labels:
+          - ntsa
+          - national transport
+  - id: au_dl
+    display_name: Australian Driving Licence
+    country_profile: AU
+    fingerprints:
+      - "driver licence"
+      - "drivers licence"
+      - "australia"
+      - "new south wales"
+      - "victoria"
+      - "queensland"
+      - "western australia"
+    fields:
+      document_number:
+        labels:
+          - licence number
+          - license number
+        pattern: "^[A-Z0-9]{5,12}$"
+        normaliser: document_number
+      state_or_territory:
+        labels:
+          - state
+          - territory
+      licence_class:
+        labels:
+          - licence class
+          - class
+          - classes
+        pattern: "^[A-Z0-9]{1,4}(?:,[A-Z0-9]{1,4})*$"
+recovery:
+  triggers:
+    - driving licence
+    - driving license
+    - priving
+    - republic of kenya
+    - jamhuri ya kenya
+    - national id
+    - county of residence
+    - date of issue
+  band:
+    box: [0.30, 0.45, 1.0, 0.75]
+    dpi: 500
+  fields:
+    date_of_birth:
+      strategies:
+        - name: digit_crop
+          relative_box: [0.08, 0.0, 0.35, 0.22]
+          psm: 7
+          whitelist: "0123456789./"
+          preprocess: [clahe]
+    blood_group:
+      strategies:
+        - name: token_match
+          psm: 11
+          pattern: "^(AB|A|B|O)[+-]$"
+          preprocess: [clahe]
+    gender:
+      strategies:
+        - name: token_match
+          psm: 11
+          contains: [FEMALE, FEM, MALE]
+          preprocess: [clahe]

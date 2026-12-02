@@ -1,0 +1,14 @@
+{
+  "document_type": "police_check",
+  "fields": {
+    "full_name": "Grace Mwangi Kalui",
+    "date_of_birth": "14/03/1990",
+    "document_number": "12082702PC",
+    "afp_reference": "12082702PC",
+    "issue_date": "03/02/2024",
+    "as_at_date": "03/02/2024",
+    "issuing_body": "Australian Federal Police",
+    "state_or_territory": "WA"
+  },
+  "quality": "synthetic"
+}

@@ -1,0 +1,20 @@
+{
+  "document_type": "drivers_licence",
+  "fields": {
+    "full_name": "Samuel Green",
+    "date_of_birth": "22/04/1988",
+    "document_number": "QLD998877",
+    "licence_class": "C,R",
+    "issue_date": "22/04/2022",
+    "expiry_date": "22/04/2029",
+    "country": "Australia",
+    "state_or_territory": "QLD",
+    "conditions": "None",
+    "issuing_body": "TMR Queensland"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "issuer": "qld_tmr",
+    "scenario": "multi_class"
+  }
+}

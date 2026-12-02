@@ -1,0 +1,115 @@
+document_type: cv
+display_name: Curriculum Vitae
+title_phrases:
+  - curriculum vitae
+  - resume
+  - work experience
+  - professional experience
+  - employment history
+  - volunteer experience
+  - experience
+  - education
+  - skills
+keywords:
+  "work experience": 6
+  "professional experience": 6
+  "employment history": 9
+  experience: 8
+  "volunteer experience": 4
+  "curriculum vitae": 8
+  resume: 5
+  education: 3
+  skills: 3
+  "professional summary": 4
+  "key skills": 4
+  linkedin: 2
+  "referees": 2
+  languages: 2
+fields:
+  full_name:
+    type: person_name
+    required: true
+    labels:
+      - name
+  email:
+    type: string
+    required: false
+    labels:
+      - email
+      - e-mail
+  phone:
+    type: string
+    required: false
+    labels:
+      - phone
+      - mobile
+      - tel
+  linkedin_url:
+    type: string
+    required: false
+    labels:
+      - linkedin
+  location:
+    type: string
+    required: false
+    labels:
+      - address
+      - location
+      - based in
+  professional_summary:
+    type: string
+    required: false
+    labels:
+      - summary
+      - profile
+      - about
+  skills:
+    type: list_string
+    required: false
+    labels:
+      - skills
+      - key skills
+      - technical skills
+  languages:
+    type: list_string
+    required: false
+    labels:
+      - languages
+      - language
+  availability:
+    type: string
+    required: false
+    labels:
+      - availability
+  work_experience:
+    type: list_string
+    required: false
+    labels:
+      - experience
+      - employment
+  education:
+    type: list_string
+    required: false
+    labels:
+      - education
+      - qualifications
+  certifications:
+    type: list_string
+    required: false
+    labels:
+      - certifications
+      - certificates
+      - licences
+  date_of_birth:
+    type: date
+    required: false
+    labels:
+      - date of birth
+      - dob
+  country:
+    type: string
+    required: false
+    labels:
+      - australia
+validators: []
+confidence_threshold: 0.70

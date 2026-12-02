@@ -1,0 +1,17 @@
+{
+  "document_type": "ndis_worker_screening",
+  "fields": {
+    "full_name": "Noah Williams",
+    "date_of_birth": "05/05/1985",
+    "worker_screening_id": "NDIS223344",
+    "document_number": "NDIS223344",
+    "issue_date": "10/10/2024",
+    "expiry_date": "10/10/2029",
+    "state_or_territory": "SA",
+    "issuing_body": "DHS Screening Unit South Australia"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "scenario": "sa_cleared"
+  }
+}

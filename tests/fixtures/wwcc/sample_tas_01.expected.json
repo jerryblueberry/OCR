@@ -1,0 +1,15 @@
+{
+  "document_type": "wwcc",
+  "fields": {
+    "full_name": "Maya Chen",
+    "document_number": "WWCT556677",
+    "date_of_birth": "03/11/1994",
+    "expiry_date": "03/11/2029",
+    "state_or_territory": "TAS",
+    "issuing_body": "Consumer Building and Occupational Services Tasmania"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "scenario": "tas_wwcc"
+  }
+}

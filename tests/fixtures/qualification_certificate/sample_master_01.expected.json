@@ -1,0 +1,15 @@
+{
+  "document_type": "qualification_certificate",
+  "fields": {
+    "full_name": "Lena Rossi",
+    "qualification_title": "Master of Social Work",
+    "degree_level": "Master",
+    "certificate_number": "88441",
+    "issue_date": "14/12/2022",
+    "issuing_body": "The University"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "scenario": "master_social"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "document_type": "visa_grant",
+  "fields": {
+    "full_name": "Grace Mwangi Kalui",
+    "date_of_birth": "14/03/1990",
+    "visa_subclass": "Student (subclass 500)",
+    "visa_grant_number": "1209584887674",
+    "document_number": "1209584887674",
+    "grant_date": "01/08/2023",
+    "expiry_date": "13/11/2026",
+    "passport_number": "BK391754",
+    "passport_country": "Kenya",
+    "application_id": "530667281",
+    "visa_conditions": [
+      "8105",
+      "8202",
+      "8208",
+      "8501",
+      "8516",
+      "8517",
+      "8532",
+      "8533"
+    ]
+  },
+  "quality": "synthetic"
+}

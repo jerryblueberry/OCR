@@ -1,0 +1,12 @@
+{
+  "document_type": "training_certificate",
+  "fields": {
+    "full_name": "Jane Doe",
+    "qualification_title": "Manual Handling",
+    "certificate_number": "MH445566",
+    "document_number": "MH445566",
+    "issue_date": "10/01/2025",
+    "issuing_body": "CareSkills"
+  },
+  "quality": "synthetic"
+}

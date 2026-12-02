@@ -1,0 +1,169 @@
+# Host CertificationType.name / UI labels → OCR document_type slugs.
+# Keep stable even if admin renames UI strings slightly.
+
+first_aid_certificate:
+  host_names:
+    - "CPR/First Aid Certificate"
+    - "First Aid Certificate"
+    - "Provide First Aid"
+    - "CPR Certificate"
+  keywords:
+    - HLTAID011
+    - HLTAID009
+    - statement of attainment
+    - first aid
+
+wwcc:
+  host_names:
+    - "Working With Children Check"
+    - "WWCC"
+    - "Blue Card"
+  keywords:
+    - working with children
+    - blue card
+    - ochre card
+
+ndis_worker_screening:
+  host_names:
+    - "NDIS Worker Screening"
+    - "NDIS Worker Screening Check"
+    - "Worker Screening"
+  keywords:
+    - worker screening
+    - ndis
+
+ndis_orientation_certificate:
+  host_names:
+    - "NDIS Orientation"
+    - "NDIS Worker Orientation"
+  keywords:
+    - orientation module
+
+police_check:
+  host_names:
+    - "Digital National Police Certification"
+    - "National Police Check"
+    - "Police Check"
+    - "AFP Police Check"
+    - "Aged Care Sector Employment Check"
+  keywords:
+    - national police
+    - afp
+    - aged care sector employment
+
+statutory_declaration:
+  host_names:
+    - "Statutory Declaration"
+    - "Stat Dec"
+    - "Commonwealth Statutory Declaration"
+  keywords:
+    - statutory declaration
+    - solemnly and sincerely declare
+
+drivers_licence:
+  host_names:
+    - "Driving License"
+    - "Driving Licence"
+    - "Driver Licence"
+    - "Drivers Licence"
+    - "Driver License"
+  keywords:
+    - driver licence
+    - driving licence
+
+qualification_certificate:
+  host_names:
+    - "Education Certificate"
+    - "Qualification Certificate"
+    - "Degree Certificate"
+  keywords:
+    - statement of attainment
+    - diploma
+    - bachelor
+
+insurance_policy:
+  host_names:
+    - "Vehicle Insurance"
+    - "Motor Insurance"
+    - "Car Insurance"
+  keywords:
+    - comprehensive
+    - third party
+    - policy schedule
+
+liability_insurance:
+  host_names:
+    - "Public Liability"
+    - "Professional Indemnity"
+    - "Certificate of Currency"
+  keywords:
+    - public liability
+    - professional indemnity
+
+vehicle_registration:
+  host_names:
+    - "Vehicle Registration"
+    - "Registration Certificate"
+  keywords:
+    - certificate of registration
+    - rego
+
+passport:
+  host_names:
+    - "Australian Citizenship/Passport/Birth Certificate"
+    - "Passport"
+    - "Australian Passport"
+  keywords:
+    - passport
+    - travel document
+
+visa_grant:
+  host_names:
+    - "Student Visa (Subclass 500)"
+    - "Temporary Graduate Visa (485)"
+    - "Temporary Skill Shortage (482)"
+    - "Bridging Visa"
+    - "Special Category Visa"
+    - "Visa Grant"
+  keywords:
+    - visa grant
+    - subclass
+
+vevo:
+  host_names:
+    - "VEVO"
+    - "Visa Entitlement Verification Online"
+  keywords:
+    - vevo
+    - work entitlements
+
+cv:
+  host_names:
+    - "CV"
+    - "Resume"
+    - "Curriculum Vitae"
+  keywords:
+    - curriculum vitae
+    - work experience
+
+training_certificate:
+  host_names:
+    - "Other certificate"
+    - "Other Certificate"
+    - "Training Certificate"
+    - "Manual Handling"
+    - "Medication Administration"
+    - "Infection Control"
+    - "Mental Health First Aid"
+  keywords:
+    - certificate of completion
+    - manual handling
+
+vaccination:
+  host_names:
+    - "Vaccination"
+    - "Immunisation History"
+    - "COVID-19 Certificate"
+  keywords:
+    - immunisation
+    - vaccination

@@ -1,0 +1,25 @@
+{
+  "document_type": "cv",
+  "fields": {
+    "full_name": "Fatima Hassan",
+    "email": "fatima.hassan@example.test",
+    "phone": "0488 221 334",
+    "location": "Adelaide, SA",
+    "skills": [
+      "Plan coordination",
+      "Stakeholder liaison",
+      "Progress notes"
+    ],
+    "languages": [
+      "English",
+      "Arabic"
+    ],
+    "country": "Australia"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "scenario": "support_coordinator"
+  },
+  "work_experience_min": 2,
+  "education_min": 1
+}

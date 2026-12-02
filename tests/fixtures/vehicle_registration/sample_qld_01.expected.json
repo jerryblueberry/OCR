@@ -1,0 +1,16 @@
+{
+  "document_type": "vehicle_registration",
+  "fields": {
+    "full_name": "Samuel Green",
+    "vehicle_registration": "890XYZ",
+    "document_number": "890XYZ",
+    "expiry_date": "01/04/2027",
+    "vehicle_description": "2020",
+    "state_or_territory": "QLD",
+    "vehicle_year": "2020"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "scenario": "qld_rego"
+  }
+}

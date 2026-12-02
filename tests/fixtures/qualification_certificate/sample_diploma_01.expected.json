@@ -1,0 +1,16 @@
+{
+  "document_type": "qualification_certificate",
+  "fields": {
+    "full_name": "Noah Williams",
+    "qualification_title": "Diploma of Community Services CHC52021",
+    "degree_level": "Diploma",
+    "qualification_code": "CHC52021",
+    "certificate_number": "DIP44122",
+    "issue_date": "30/06/2024",
+    "issuing_body": "Southbank Institute"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "scenario": "diploma_community"
+  }
+}

@@ -1,0 +1,61 @@
+# D6 scenario matrix — seeded recipes for phone/skew/glare/compression
+# expect_status is a soft expectation for documentation and smoke tests.
+version: 1
+scenarios:
+  - id: clean_digital
+    description: Baseline digital capture
+    skew_degrees: 0
+    blur_radius: 0
+    glare: 0
+    jpeg_quality: null
+    contrast: 1.0
+    brightness: 1.0
+    noise: 0
+    expect_status: completed
+
+  - id: mild_skew
+    description: Flatbed mild rotation
+    skew_degrees: 3.5
+    blur_radius: 0
+    glare: 0
+    jpeg_quality: 90
+    expect_status: completed
+
+  - id: phone_skew
+    description: Phone photo with noticeable skew
+    skew_degrees: 8.0
+    blur_radius: 0.6
+    glare: 0.15
+    jpeg_quality: 75
+    brightness: 1.05
+    expect_status: completed
+
+  - id: glare_hotspot
+    description: Flash / window glare
+    skew_degrees: 1.0
+    glare: 0.55
+    jpeg_quality: 80
+    expect_status: needs_review
+
+  - id: heavy_compression
+    description: Messaging-app recompress
+    skew_degrees: 0
+    jpeg_quality: 35
+    noise: 0.25
+    contrast: 0.9
+    expect_status: needs_review
+
+  - id: blurry_phone
+    description: Motion blur phone capture
+    skew_degrees: 2.0
+    blur_radius: 1.8
+    jpeg_quality: 70
+    expect_status: needs_review
+
+  - id: low_contrast_scan
+    description: Faded photocopy scan
+    skew_degrees: 0.5
+    contrast: 0.65
+    brightness: 1.15
+    jpeg_quality: 85
+    expect_status: completed

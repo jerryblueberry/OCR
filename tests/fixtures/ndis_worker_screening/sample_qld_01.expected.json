@@ -1,0 +1,18 @@
+{
+  "document_type": "ndis_worker_screening",
+  "fields": {
+    "full_name": "Priya Nair",
+    "date_of_birth": "21/06/1992",
+    "worker_screening_id": "NDIS556677",
+    "document_number": "NDIS556677",
+    "issue_date": "15/08/2024",
+    "expiry_date": "15/08/2029",
+    "state_or_territory": "QLD",
+    "issuing_body": "NDIS Worker Screening Unit"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "issuer": "qld_wsu",
+    "scenario": "cleared_5yr"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "document_type": "insurance_policy",
+  "fields": {
+    "full_name": "Ms Lena Rossi",
+    "policy_number": "ALZ55667788",
+    "cover_type": "Third party fire and theft",
+    "issue_date": "05/05/2026",
+    "expiry_date": "05/05/2027",
+    "vehicle_registration": "S123 ABC",
+    "vehicle_year": "2012",
+    "vehicle_description": "Ford Focus",
+    "vehicle_usage": "Private",
+    "liability_limit": "$20 million",
+    "basic_excess": "$800",
+    "total_premium": "$421.55",
+    "issuing_body": "Allianz",
+    "state_or_territory": "SA",
+    "country": "Australia"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "issuer": "allianz",
+    "scenario": "tpft_sa"
+  }
+}

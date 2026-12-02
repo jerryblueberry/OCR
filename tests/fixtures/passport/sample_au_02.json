@@ -1,0 +1,9 @@
+{
+  "hinted_document_type": "passport",
+  "quality": "synthetic",
+  "meta": {
+    "issuer": "australia",
+    "scenario": "male_passport"
+  },
+  "text": "AUSTRALIAN PASSPORT\nPassport No PB7654321\nSurname WILLIAMS\nGiven names NOAH JAMES\nNationality AUSTRALIAN\nDate of birth 05 MAY 1985\nSex M\nDate of issue 20 JUL 2020\nDate of expiry 20 JUL 2030\n"
+}

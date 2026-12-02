@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aecuscare.local/schemas/dataset/metadata.schema.json",
+  "title": "AecusCare dataset document metadata",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "doc_id",
+    "document_type",
+    "source",
+    "capture",
+    "pages",
+    "sha256",
+    "synthetic",
+    "contains_real_pii",
+    "annotation"
+  ],
+  "properties": {
+    "doc_id": { "type": "string", "minLength": 2, "maxLength": 128 },
+    "document_type": { "type": "string", "minLength": 2, "maxLength": 64 },
+    "country": { "type": ["string", "null"], "maxLength": 8 },
+    "issuer": { "type": ["string", "null"], "maxLength": 64 },
+    "variant": { "type": ["string", "null"], "maxLength": 64 },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "ref", "licence_or_consent_id"],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "official_specimen",
+            "team_made",
+            "consented_worker",
+            "partner",
+            "synthetic"
+          ]
+        },
+        "ref": { "type": "string", "minLength": 1, "maxLength": 512 },
+        "licence_or_consent_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      }
+    },
+    "capture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["format", "origin", "has_text_layer", "conditions"],
+      "properties": {
+        "format": {
+          "type": "string",
+          "enum": ["pdf", "png", "jpg", "jpeg", "tiff", "tif", "heic"]
+        },
+        "origin": {
+          "type": "string",
+          "enum": ["digital", "scan", "phone_photo", "synthetic"]
+        },
+        "has_text_layer": { "type": "boolean" },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "clean",
+              "skew",
+              "glare",
+              "low_res",
+              "cropped",
+              "rotated_90",
+              "rotated_180",
+              "rotated_270",
+              "blur",
+              "shadow",
+              "low_light",
+              "jpeg_heavy",
+              "perspective",
+              "watermark",
+              "stamp",
+              "hologram_glare",
+              "handwritten",
+              "redacted",
+              "multi_doc"
+            ]
+          }
+        }
+      }
+    },
+    "pages": { "type": "integer", "minimum": 1 },
+    "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "phash": { "type": ["string", "null"], "maxLength": 64 },
+    "synthetic": { "type": "boolean" },
+    "contains_real_pii": { "type": "boolean" },
+    "retention_until": {
+      "type": ["string", "null"],
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "annotation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status"],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["draft", "verified", "disputed"]
+        },
+        "annotator": { "type": ["string", "null"], "maxLength": 64 },
+        "reviewer": { "type": ["string", "null"], "maxLength": 64 },
+        "verified_at": { "type": ["string", "null"] }
+      }
+    },
+    "parent_doc_id": { "type": ["string", "null"], "maxLength": 128 },
+    "augmentation_recipe": { "type": ["object", "null"] }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "document_type": "ndis_orientation_certificate",
+  "fields": {
+    "full_name": "Priya Nair",
+    "completion_date": "21/05/2026",
+    "issue_date": "21/05/2026",
+    "certificate_number": "COMM441",
+    "document_number": "COMM441",
+    "module_name": "Supporting Effective Communication",
+    "issuing_body": "NDIS Quality and Safeguards Commission"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "scenario": "communication_module"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "document_type": "qualification_certificate",
+  "fields": {
+    "full_name": "Amelia Brooks",
+    "qualification_title": "Certificate III in Individual Support CHC33021",
+    "degree_level": "Certificate III",
+    "qualification_code": "CHC33021",
+    "certificate_number": "CERT388991",
+    "issue_date": "15/08/2023",
+    "issuing_body": "Metro Skills College"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "scenario": "cert_iii_individual"
+  }
+}

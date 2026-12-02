@@ -1,0 +1,19 @@
+{
+  "document_type": "drivers_licence",
+  "fields": {
+    "full_name": "Oliver Brown",
+    "date_of_birth": "17/08/1993",
+    "document_number": "44556677",
+    "licence_class": "C",
+    "expiry_date": "17/08/2031",
+    "country": "Australia",
+    "state_or_territory": "ACT",
+    "conditions": "Glasses",
+    "issuing_body": "Access Canberra"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "issuer": "act",
+    "scenario": "act_licence"
+  }
+}

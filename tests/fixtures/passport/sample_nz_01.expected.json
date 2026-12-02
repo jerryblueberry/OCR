@@ -1,0 +1,17 @@
+{
+  "document_type": "passport",
+  "fields": {
+    "full_name": "Brown Given Names Oliver James Nationality New Zealand",
+    "passport_number": "LA998877",
+    "document_number": "LA998877",
+    "nationality": "NEW ZEALAND",
+    "date_of_birth": "17/08/1993",
+    "issue_date": "01/02/2023",
+    "expiry_date": "01/02/2033",
+    "sex": "M"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "scenario": "nz_passport"
+  }
+}

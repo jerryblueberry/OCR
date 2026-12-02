@@ -1,0 +1,9 @@
+{
+  "hinted_document_type": "drivers_licence",
+  "quality": "synthetic",
+  "meta": {
+    "issuer": "act",
+    "scenario": "act_licence"
+  },
+  "text": "AUSTRALIAN CAPITAL TERRITORY DRIVER LICENCE Access Canberra Name OLIVER BROWN Date of Birth 17 Aug 1993 Licence Number 44556677 Licence Class C Date of Expiry 17 Aug 2031 Conditions Glasses Address 1 London Circuit CANBERRA ACT 2601"
+}

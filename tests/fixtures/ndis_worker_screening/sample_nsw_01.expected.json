@@ -1,0 +1,17 @@
+{
+  "document_type": "ndis_worker_screening",
+  "fields": {
+    "full_name": "Liam Oconnor",
+    "date_of_birth": "08/10/1996",
+    "worker_screening_id": "NDIS778899",
+    "document_number": "NDIS778899",
+    "issue_date": "12/12/2024",
+    "expiry_date": "12/12/2029",
+    "state_or_territory": "NSW",
+    "issuing_body": "NDIS Worker Screening Unit"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "scenario": "nsw_cleared"
+  }
+}

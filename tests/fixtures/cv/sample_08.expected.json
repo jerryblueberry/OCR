@@ -1,0 +1,27 @@
+{
+  "document_type": "cv",
+  "fields": {
+    "full_name": "Priya Nair",
+    "email": "priya.nair@example.test",
+    "phone": "+61 431 908 227",
+    "location": "Footscray, VIC",
+    "skills": [
+      "Complex personal care",
+      "Hoist transfers",
+      "ABI support",
+      "Documentation",
+      "Risk awareness",
+      "Person-centred practice"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Malayalam"
+    ],
+    "country": "Australia",
+    "availability": "Full-time; rotating roster"
+  },
+  "quality": "synthetic",
+  "work_experience_min": 2,
+  "education_min": 2
+}

@@ -1,0 +1,16 @@
+{
+  "document_type": "wwcc",
+  "fields": {
+    "full_name": "Asha Patel",
+    "document_number": "123456",
+    "date_of_birth": "02/07/1993",
+    "expiry_date": "02/07/2028",
+    "state_or_territory": "QLD",
+    "issuing_body": "Blue Card Services Queensland"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "issuer": "qld_blue_card",
+    "scenario": "blue_card"
+  }
+}

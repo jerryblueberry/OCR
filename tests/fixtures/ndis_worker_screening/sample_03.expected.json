@@ -1,0 +1,10 @@
+{
+  "document_type": "ndis_worker_screening",
+  "fields": {
+    "full_name": "Sam Care",
+    "date_of_birth": "22/05/1995",
+    "state_or_territory": "QLD",
+    "issuing_body": "Queensland Eligible to work No"
+  },
+  "quality": "synthetic"
+}

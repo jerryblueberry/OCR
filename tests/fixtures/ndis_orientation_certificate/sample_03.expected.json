@@ -1,0 +1,16 @@
+{
+  "document_type": "ndis_orientation_certificate",
+  "fields": {
+    "full_name": "Amelia Brooks",
+    "completion_date": "11/02/2026",
+    "issue_date": "11/02/2026",
+    "certificate_number": "QSY77821",
+    "document_number": "QSY77821",
+    "module_name": "NDIS Worker Orientation Module \u2013 Quality, Safety and You"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "issuer": "ndis_commission",
+    "scenario": "quality_safety_you"
+  }
+}

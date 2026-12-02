@@ -1,0 +1,16 @@
+{
+  "document_type": "wwcc",
+  "fields": {
+    "full_name": "Steven Other Name Matthew",
+    "document_number": "WWC0233846E",
+    "date_of_birth": "19/03/1991",
+    "issue_date": "19/03/2024",
+    "expiry_date": "18/01/2029",
+    "state_or_territory": "NSW"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "issuer": "nsw_ocg",
+    "scenario": "wwc_number_employee"
+  }
+}

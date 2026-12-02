@@ -1,0 +1,17 @@
+{
+  "document_type": "police_check",
+  "fields": {
+    "full_name": "Date Of Issue",
+    "date_of_birth": "14/09/1987",
+    "document_number": "NPC2025778899",
+    "afp_reference": "NPC2025778899",
+    "issue_date": "12/05/2025",
+    "as_at_date": "12/05/2025",
+    "issuing_body": "Australian Federal Police"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "issuer": "afp",
+    "scenario": "digital_npc_no_disclosable"
+  }
+}

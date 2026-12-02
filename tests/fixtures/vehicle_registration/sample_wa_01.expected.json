@@ -1,0 +1,17 @@
+{
+  "document_type": "vehicle_registration",
+  "fields": {
+    "full_name": "Fatima Hassan",
+    "vehicle_registration": "1ABC123",
+    "document_number": "1ABC123",
+    "expiry_date": "15/05/2027",
+    "vehicle_description": "2019",
+    "state_or_territory": "WA",
+    "country": "Australia",
+    "vehicle_year": "2019"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "scenario": "wa_rego"
+  }
+}

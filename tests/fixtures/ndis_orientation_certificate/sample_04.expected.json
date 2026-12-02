@@ -1,0 +1,16 @@
+{
+  "document_type": "ndis_orientation_certificate",
+  "fields": {
+    "full_name": "Joshua Mensah",
+    "completion_date": "09/04/2026",
+    "issue_date": "09/04/2026",
+    "certificate_number": "ORIENT991",
+    "document_number": "ORIENT991",
+    "module_name": "NDIS Worker Orientation Module \u2013 Quality, Safety and You",
+    "issuing_body": "NDIS Quality and Safeguards Commission"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "scenario": "alternate_wording"
+  }
+}

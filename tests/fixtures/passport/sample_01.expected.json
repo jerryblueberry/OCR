@@ -1,0 +1,15 @@
+{
+  "document_type": "passport",
+  "fields": {
+    "full_name": "Smith Given Names Jane Louise Nationality Australian",
+    "passport_number": "PA1234567",
+    "document_number": "PA1234567",
+    "nationality": "AUSTRALIAN",
+    "country": "Australia",
+    "date_of_birth": "12/08/1990",
+    "issue_date": "01/01/2022",
+    "expiry_date": "01/01/2032",
+    "sex": "F"
+  },
+  "quality": "synthetic"
+}

@@ -1,0 +1,12 @@
+{
+  "document_type": "ndis_orientation_certificate",
+  "fields": {
+    "full_name": "Sam Care",
+    "completion_date": "20/05/2025",
+    "issue_date": "20/05/2025",
+    "certificate_number": "ORIENT55",
+    "document_number": "ORIENT55",
+    "module_name": "NDIS Worker Orientation Module \u2013 Quality, Safety and You"
+  },
+  "quality": "synthetic"
+}

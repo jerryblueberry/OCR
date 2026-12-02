@@ -1,0 +1,21 @@
+{
+  "document_type": "insurance_policy",
+  "fields": {
+    "full_name": "Ms Priya Shah",
+    "policy_number": "NRMA99887766",
+    "cover_type": "Comprehensive",
+    "issue_date": "01/01/2026",
+    "expiry_date": "01/01/2027",
+    "vehicle_registration": "ABC 123",
+    "vehicle_year": "2018",
+    "vehicle_description": "Toyota Corolla",
+    "vehicle_usage": "Private",
+    "liability_limit": "$20 million",
+    "basic_excess": "$600",
+    "total_premium": "$812.40",
+    "issuing_body": "NRMA Insurance",
+    "state_or_territory": "NSW",
+    "country": "Australia"
+  },
+  "quality": "synthetic"
+}

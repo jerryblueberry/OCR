@@ -1,0 +1,173 @@
+document_type: insurance_policy
+display_name: Insurance Policy
+title_phrases:
+  - third party property damage
+  - comprehensive car insurance
+  - your new policy
+  - period of insurance
+  - product disclosure statement
+  - motor vehicle insurance
+  - car insurance
+keywords:
+  "policy number": 6
+  "period of insurance": 6
+  "third party property damage": 7
+  "type of cover": 4
+  "liability cover": 3
+  "rac insurance": 4
+  "nrma": 3
+  "allianz": 3
+  "aami": 3
+  "budget direct": 3
+  "youi": 2
+  rego: 3
+  "product disclosure statement": 3
+  "direct debit": 2
+fields:
+  full_name:
+    type: person_name
+    required: true
+    labels:
+      - policyholder
+      - insured
+      - named insured
+      - mrs
+      - mr
+  policy_number:
+    type: string
+    required: true
+    labels:
+      - policy number
+      - policy no
+      - certificate number
+    pattern: "[A-Z0-9]{8,20}"
+  document_number:
+    type: string
+    required: false
+    derive: policy_number
+    labels:
+      - policy number
+  cover_type:
+    type: string
+    required: true
+    labels:
+      - type of cover
+      - cover type
+      - third party property damage
+      - comprehensive
+  issue_date:
+    type: date
+    required: false
+    labels:
+      - period of insurance
+      - start date
+      - commence
+  expiry_date:
+    type: date
+    required: true
+    labels:
+      - period of insurance
+      - end date
+      - expires
+  vehicle_registration:
+    type: string
+    required: false
+    labels:
+      - rego
+      - registration
+      - number plate
+  vehicle_year:
+    type: string
+    required: false
+    labels:
+      - year
+  vehicle_description:
+    type: string
+    required: false
+    labels:
+      - vehicle
+      - make
+      - model
+  vehicle_usage:
+    type: string
+    required: false
+    labels:
+      - usage
+      - private
+      - business
+  liability_limit:
+    type: string
+    required: false
+    labels:
+      - liability cover
+      - liability
+  basic_excess:
+    type: string
+    required: false
+    labels:
+      - basic excess
+      - excess
+  total_premium:
+    type: string
+    required: false
+    labels:
+      - total premium
+      - premium
+  issuing_body:
+    type: string
+    required: false
+    labels:
+      - rac insurance
+      - insurer
+      - underwriter
+  residential_address:
+    type: string
+    required: false
+    labels:
+      - address
+      - location
+  state_or_territory:
+    type: state_or_territory
+    required: false
+    labels:
+      - state
+  country:
+    type: string
+    required: false
+    labels:
+      - australia
+validators:
+  - expiry_after_issue
+  - expiry_not_expired_soft
+confidence_threshold: 0.75
+country_profile: AU
+variants:
+  - id: au_motor
+    display_name: Australian Motor Insurance
+    country_profile: AU
+    fingerprints:
+      - "rac insurance"
+      - "nrma"
+      - "aami"
+      - "allianz"
+      - "budget direct"
+      - "youi"
+      - "period of insurance"
+      - "type of cover"
+      - "rego"
+    fields:
+      policy_number:
+        labels:
+          - policy number
+          - policy no
+          - certificate number
+        pattern: "^[A-Z0-9]{6,24}$"
+      cover_type:
+        labels:
+          - type of cover
+          - cover type
+          - comprehensive
+          - third party property damage
+      country:
+        labels:
+          - australia

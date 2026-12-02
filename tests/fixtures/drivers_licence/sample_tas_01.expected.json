@@ -1,0 +1,19 @@
+{
+  "document_type": "drivers_licence",
+  "fields": {
+    "full_name": "Emma White",
+    "date_of_birth": "11/01/1997",
+    "document_number": "33445566",
+    "licence_class": "C",
+    "issue_date": "11/01/2022",
+    "expiry_date": "11/01/2030",
+    "country": "Australia",
+    "state_or_territory": "TAS",
+    "conditions": "None",
+    "issuing_body": "Service Tasmania"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "scenario": "tas_licence"
+  }
+}

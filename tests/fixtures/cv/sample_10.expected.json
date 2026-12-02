@@ -1,0 +1,26 @@
+{
+  "document_type": "cv",
+  "fields": {
+    "full_name": "Fatima Hassan",
+    "email": "fatima.hassan@example.test",
+    "phone": "0433 620 119",
+    "location": "Bankstown, NSW",
+    "skills": [
+      "Autism support",
+      "Visual schedules",
+      "Domestic assistance",
+      "Community access",
+      "Incident reporting",
+      "Cultural awareness"
+    ],
+    "languages": [
+      "English",
+      "Arabic"
+    ],
+    "country": "Australia",
+    "availability": "Available immediately; weekdays"
+  },
+  "quality": "synthetic",
+  "work_experience_min": 2,
+  "education_min": 1
+}

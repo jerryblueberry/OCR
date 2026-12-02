@@ -1,0 +1,24 @@
+{
+  "document_type": "cv",
+  "fields": {
+    "full_name": "Liam O'Connor",
+    "email": "liam.oconnor@example.test",
+    "phone": "0408 771 092",
+    "location": "Geelong, VIC",
+    "skills": [
+      "Communication",
+      "Empathy",
+      "Time management",
+      "Teamwork",
+      "Community participation"
+    ],
+    "languages": [
+      "English"
+    ],
+    "country": "Australia",
+    "availability": "Part-time; flexible"
+  },
+  "quality": "synthetic",
+  "work_experience_min": 2,
+  "education_min": 1
+}

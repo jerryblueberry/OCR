@@ -1,0 +1,12 @@
+{
+  "document_type": "vaccination",
+  "fields": {
+    "full_name": "Jane Doe",
+    "date_of_birth": "12/08/1990",
+    "vaccine_name": "COMIRNATY",
+    "dose_number": "2",
+    "issuing_body": "Services Australia",
+    "vaccination_date": "01/02/2022"
+  },
+  "quality": "synthetic"
+}

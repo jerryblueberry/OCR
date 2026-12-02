@@ -1,0 +1,20 @@
+{
+  "document_type": "vehicle_registration",
+  "quality": "digital_pdf",
+  "meta": {
+    "issuer": "nsw",
+    "scenario": "nsw_digital_official_sample",
+    "source": "service_nsw_sample_DCS_00271"
+  },
+  "fields": {
+    "full_name": "Steve Citizen",
+    "vehicle_registration": "XJ10RW",
+    "document_number": "XJ10RW",
+    "vehicle_description": "2020 WHITE HINO 30007B TABLE",
+    "vehicle_year": "2020",
+    "issue_date": "12/11/2021",
+    "expiry_date": "11/11/2022",
+    "state_or_territory": "NSW",
+    "country": "Australia"
+  }
+}

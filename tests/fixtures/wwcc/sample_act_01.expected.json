@@ -1,0 +1,15 @@
+{
+  "document_type": "wwcc",
+  "fields": {
+    "full_name": "Oliver Brown",
+    "document_number": "WWVP334455",
+    "date_of_birth": "17/08/1993",
+    "expiry_date": "17/08/2028",
+    "state_or_territory": "ACT",
+    "issuing_body": "Access Canberra"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "scenario": "act_wwvp"
+  }
+}

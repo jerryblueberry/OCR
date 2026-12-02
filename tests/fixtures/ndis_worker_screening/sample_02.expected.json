@@ -1,0 +1,13 @@
+{
+  "document_type": "ndis_worker_screening",
+  "fields": {
+    "full_name": "Jordan Lee Park",
+    "date_of_birth": "03/11/1988",
+    "worker_screening_id": "18472936",
+    "document_number": "18472936",
+    "expiry_date": "15/06/2029",
+    "state_or_territory": "VIC",
+    "issuing_body": "NDIS Worker Screening Unit"
+  },
+  "quality": "synthetic"
+}

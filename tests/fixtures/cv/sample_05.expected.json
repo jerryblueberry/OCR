@@ -1,0 +1,14 @@
+{
+  "document_type": "cv",
+  "fields": {
+    "full_name": "Jane Doe",
+    "email": "jane.doe@example.com",
+    "languages": [
+      "English"
+    ],
+    "country": "Australia"
+  },
+  "quality": "synthetic",
+  "work_experience_min": 1,
+  "education_min": 1
+}

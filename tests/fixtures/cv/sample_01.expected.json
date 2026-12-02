@@ -1,0 +1,26 @@
+{
+  "document_type": "cv",
+  "fields": {
+    "full_name": "Grace Mwangi Kalui",
+    "email": "grace.kalui@example.com",
+    "phone": "0412 345 678",
+    "location": "Kalgoorlie, WA",
+    "skills": [
+      "NDIS documentation",
+      "Medication prompting",
+      "Manual handling",
+      "First aid",
+      "Communication",
+      "Teamwork"
+    ],
+    "languages": [
+      "English",
+      "Swahili",
+      "Kikuyu"
+    ],
+    "country": "Australia"
+  },
+  "quality": "synthetic",
+  "work_experience_min": 2,
+  "education_min": 2
+}

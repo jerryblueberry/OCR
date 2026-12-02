@@ -1,0 +1,21 @@
+{
+  "document_type": "drivers_licence",
+  "fields": {
+    "full_name": "Grace Achieng Wangari",
+    "date_of_birth": "15/06/1991",
+    "document_number": "DL-7788990",
+    "issue_date": "01/03/2022",
+    "expiry_date": "01/03/2027",
+    "country": "Kenya",
+    "county_or_region": "Nairobi",
+    "issuing_body": "NTSA",
+    "national_id_number": "29887766",
+    "blood_group": "O+",
+    "gender": "FEMALE"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "issuer": "kenya_ntsa",
+    "scenario": "nairobi_labelled_dates"
+  }
+}

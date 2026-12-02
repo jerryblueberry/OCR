@@ -1,0 +1,15 @@
+{
+  "document_type": "wwcc",
+  "fields": {
+    "full_name": "Emma White",
+    "document_number": "OC998877",
+    "date_of_birth": "11/01/1997",
+    "expiry_date": "11/01/2029",
+    "state_or_territory": "NT",
+    "issuing_body": "SAFE NT"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "scenario": "nt_ochre"
+  }
+}

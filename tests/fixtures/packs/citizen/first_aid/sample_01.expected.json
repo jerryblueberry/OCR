@@ -1,0 +1,13 @@
+{
+  "expected_document_type": "first_aid_certificate",
+  "certification_type_name": "CPR/First Aid Certificate",
+  "residency_status": "Citizen",
+  "target_fields": ["number", "dateOfCompletion", "issuedDate", "expiryDate", "issuer"],
+  "fields": {
+    "number": "FA-1001",
+    "issuer": "Example",
+    "dateOfCompletion": "15/03/2024",
+    "issuedDate": "15/03/2024",
+    "expiryDate": "15/03/2027"
+  }
+}

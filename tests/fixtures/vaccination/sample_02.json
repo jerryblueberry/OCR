@@ -1,0 +1,9 @@
+{
+  "hinted_document_type": "vaccination",
+  "quality": "synthetic",
+  "meta": {
+    "issuer": "air",
+    "scenario": "influenza"
+  },
+  "text": "Australian Immunisation Register Immunisation History Statement\nName Noah Williams Date of birth 05 May 1985\nInfluenza Vaccine Dose 1 Vaccine FLUAD QUAD Date given 20 Apr 2025\nIssued by Services Australia\n"
+}

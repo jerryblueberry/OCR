@@ -1,0 +1,21 @@
+{
+  "document_type": "police_check",
+  "quality": "synthetic",
+  "fields": {
+    "full_name": "Riley Parker",
+    "date_of_birth": "22/07/1992",
+    "afp_reference": "Sector",
+    "document_number": "ACE778899",
+    "issue_date": "05/01/2026",
+    "issuing_body": "South Australia Purpose Aged Care Sector Employment",
+    "result_summary": "no_disclosable_court_outcomes",
+    "check_purpose": "Aged Care",
+    "state_or_territory": "SA",
+    "country": "Applicant"
+  },
+  "meta": {
+    "issuer": "sa",
+    "scenario": "sa_aged_care_sector_employment_check",
+    "matched_variant": "sa_aged_care_sector_employment_check"
+  }
+}

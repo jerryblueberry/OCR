@@ -1,0 +1,41 @@
+document_type: unknown
+display_name: Unknown Document
+title_phrases: []
+keywords: {}
+fields:
+  full_name:
+    type: person_name
+    required: false
+    labels:
+      - name
+  date_of_birth:
+    type: date
+    required: false
+    labels:
+      - date of birth
+  document_number:
+    type: string
+    required: false
+    labels:
+      - number
+      - reference
+  issue_date:
+    type: date
+    required: false
+    labels:
+      - issue date
+  expiry_date:
+    type: date
+    required: false
+    labels:
+      - expiry date
+  state_or_territory:
+    type: state_or_territory
+    required: false
+    labels: []
+  country:
+    type: string
+    required: false
+    labels: []
+validators: []
+confidence_threshold: 0.70

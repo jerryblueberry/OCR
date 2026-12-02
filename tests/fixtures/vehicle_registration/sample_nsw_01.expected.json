@@ -1,0 +1,18 @@
+{
+  "document_type": "vehicle_registration",
+  "fields": {
+    "full_name": "Priya Shah",
+    "vehicle_registration": "ABC12D",
+    "document_number": "ABC12D",
+    "expiry_date": "15/09/2027",
+    "vehicle_description": "2019",
+    "state_or_territory": "NSW",
+    "country": "Australia",
+    "vehicle_year": "2019"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "issuer": "nsw",
+    "scenario": "nsw_rego"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "document_type": "passport",
+  "fields": {
+    "full_name": "Wangari Given Names Grace Achieng Nationality Kenyan",
+    "passport_number": "AK1234567",
+    "document_number": "AK1234567",
+    "nationality": "KENYAN",
+    "date_of_birth": "15/06/1991",
+    "issue_date": "10/03/2021",
+    "expiry_date": "10/03/2031",
+    "sex": "F"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "issuer": "kenya",
+    "scenario": "foreign_passport"
+  }
+}

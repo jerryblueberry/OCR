@@ -1,0 +1,15 @@
+{
+  "document_type": "training_certificate",
+  "fields": {
+    "full_name": "Lena Rossi",
+    "qualification_title": "Food Safety",
+    "certificate_number": "FS33441",
+    "document_number": "FS33441",
+    "issue_date": "02/05/2025",
+    "issuing_body": "Adelaide Skills College"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "scenario": "food_safety"
+  }
+}

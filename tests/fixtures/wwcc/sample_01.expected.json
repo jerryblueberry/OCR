@@ -1,0 +1,11 @@
+{
+  "document_type": "wwcc",
+  "fields": {
+    "full_name": "Jane Citizen Kalui",
+    "document_number": "4208012",
+    "date_of_birth": "14/03/1990",
+    "expiry_date": "08/01/2027",
+    "state_or_territory": "WA"
+  },
+  "quality": "synthetic"
+}

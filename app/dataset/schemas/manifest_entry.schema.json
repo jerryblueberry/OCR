@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aecuscare.local/schemas/dataset/manifest_entry.schema.json",
+  "title": "AecusCare dataset manifest entry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "doc_id",
+    "document_type",
+    "rel_dir",
+    "sha256",
+    "annotation_status",
+    "synthetic"
+  ],
+  "properties": {
+    "doc_id": { "type": "string", "minLength": 2, "maxLength": 128 },
+    "document_type": { "type": "string", "minLength": 2, "maxLength": 64 },
+    "country": { "type": ["string", "null"] },
+    "issuer": { "type": ["string", "null"] },
+    "variant": { "type": ["string", "null"] },
+    "rel_dir": {
+      "type": "string",
+      "description": "Path relative to training_data/",
+      "minLength": 3
+    },
+    "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "phash": { "type": ["string", "null"] },
+    "pages": { "type": ["integer", "null"], "minimum": 1 },
+    "source_kind": { "type": ["string", "null"] },
+    "annotation_status": {
+      "type": "string",
+      "enum": ["draft", "verified", "disputed"]
+    },
+    "synthetic": { "type": "boolean" },
+    "contains_real_pii": { "type": ["boolean", "null"] },
+    "split": {
+      "type": ["string", "null"],
+      "enum": ["train", "validation", "test", "challenge", null]
+    },
+    "capture_origin": { "type": ["string", "null"] },
+    "capture_conditions": {
+      "type": ["array", "null"],
+      "items": { "type": "string" }
+    },
+    "parent_doc_id": { "type": ["string", "null"] }
+  }
+}

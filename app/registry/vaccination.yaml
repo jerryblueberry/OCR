@@ -1,0 +1,79 @@
+document_type: vaccination
+display_name: Immunisation / Vaccination Record
+title_phrases:
+  - immunisation history statement
+  - vaccination
+  - covid-19 digital certificate
+  - australian immunisation register
+keywords:
+  immunisation: 7
+  immunization: 5
+  vaccination: 6
+  "covid-19": 4
+  "australian immunisation register": 6
+  air: 2
+  "dose": 2
+fields:
+  full_name:
+    type: person_name
+    required: true
+    normaliser: person_name
+    labels:
+      - name
+      - individual
+  date_of_birth:
+    type: date
+    required: false
+    normaliser: date_au
+    labels:
+      - date of birth
+      - dob
+  document_number:
+    type: string
+    required: false
+    labels:
+      - ihi
+      - individual healthcare identifier
+      - certificate number
+  vaccine_name:
+    type: string
+    required: false
+    labels:
+      - vaccine
+      - brand
+      - covid-19 vaccine
+  dose_number:
+    type: string
+    required: false
+    labels:
+      - dose
+      - dose number
+  vaccination_date:
+    type: date
+    required: false
+    normaliser: date_au
+    labels:
+      - date given
+      - vaccination date
+  issue_date:
+    type: date
+    required: false
+    normaliser: date_au
+    derive: vaccination_date
+    labels:
+      - date given
+      - vaccination date
+      - issue date
+  issuing_body:
+    type: string
+    required: false
+    labels:
+      - australian immunisation register
+      - services australia
+  country:
+    type: string
+    required: false
+    labels:
+      - australia
+validators: []
+confidence_threshold: 0.70

@@ -1,0 +1,26 @@
+{
+  "document_type": "cv",
+  "fields": {
+    "full_name": "Amelia Brooks",
+    "email": "amelia.brooks@example.test",
+    "phone": "+61 400 123 781",
+    "location": "Parramatta, NSW",
+    "skills": [
+      "Personal care",
+      "Positive behaviour support",
+      "Meal preparation",
+      "Progress notes",
+      "Community access",
+      "Manual handling"
+    ],
+    "languages": [
+      "English",
+      "Filipino"
+    ],
+    "country": "Australia",
+    "availability": "Weekdays and alternate weekends"
+  },
+  "quality": "synthetic",
+  "work_experience_min": 2,
+  "education_min": 1
+}

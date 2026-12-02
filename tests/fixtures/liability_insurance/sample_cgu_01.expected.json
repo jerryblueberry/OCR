@@ -1,0 +1,18 @@
+{
+  "document_type": "liability_insurance",
+  "fields": {
+    "full_name": "Harbour Pathways Support",
+    "policy_number": "CGU889900",
+    "cover_type": "Combined liability",
+    "liability_limit": "$20000000",
+    "issue_date": "01/06/2026",
+    "expiry_date": "01/06/2027",
+    "issuing_body": "CGU",
+    "country": "Australia"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "issuer": "cgu",
+    "scenario": "combined_cgu"
+  }
+}

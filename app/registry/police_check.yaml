@@ -1,0 +1,155 @@
+document_type: police_check
+display_name: National Police Certificate
+title_phrases:
+  - digital national police certificate
+  - national police certificate
+  - national police check
+  - police certificate
+  - police check
+  - australian federal police
+  - aged care sector employment check
+keywords:
+  "digital national police certificate": 8
+  "national police": 6
+  "police certificate": 5
+  "police check": 4
+  "aged care sector employment check": 8
+  "no disclosable": 5
+  "disclosable court outcomes": 4
+  "afp ref": 5
+  "australian federal police": 5
+  "name check only": 3
+  acic: 2
+fields:
+  full_name:
+    type: person_name
+    required: true
+    labels:
+      - name
+      - applicant name
+      - subject name
+  date_of_birth:
+    type: date
+    required: false
+    labels:
+      - date of birth
+      - dob
+      - born on
+  afp_reference:
+    type: string
+    required: false
+    labels:
+      - afp ref
+      - afp reference
+    pattern: "[A-Z0-9]{6,20}"
+  document_number:
+    type: string
+    required: true
+    labels:
+      - afp ref
+      - certificate number
+      - application number
+      - reference number
+      - check number
+    pattern: "[A-Z0-9\\-]{6,20}"
+  client_reference:
+    type: string
+    required: false
+    labels:
+      - client ref
+      - client reference
+  issue_date:
+    type: date
+    required: true
+    labels:
+      - date of issue
+      - issue date
+      - issued
+      - as at
+  as_at_date:
+    type: date
+    required: false
+    labels:
+      - as at
+  issuing_body:
+    type: string
+    required: false
+    labels:
+      - issued by
+      - issuing body
+      - australian federal police
+      - agency
+  result_summary:
+    type: string
+    required: true
+    labels:
+      - result
+      - outcome
+      - disclosable
+      - no disclosable court outcomes
+  check_purpose:
+    type: string
+    required: false
+    labels:
+      - care of intellectually disabled persons
+      - purpose
+      - reason for check
+  check_type:
+    type: string
+    required: false
+    labels:
+      - name check only
+      - fingerprint check
+  residential_address:
+    type: string
+    required: false
+    labels:
+      - address
+      - residential address
+  state_or_territory:
+    type: state_or_territory
+    required: false
+    labels:
+      - state
+  country:
+    type: string
+    required: false
+    labels:
+      - australia
+validators:
+  - issue_not_future
+  - dob_plausible
+confidence_threshold: 0.80
+variants:
+  - id: sa_aged_care_sector_employment_check
+    display_name: SA Aged Care Sector Employment Check
+    fingerprints:
+      - "aged care sector employment check"
+      - "south australia"
+      - "child safety"
+      - "prohibited persons"
+    keywords:
+      "aged care sector employment check": 6
+      "south australia": 2
+    fields:
+      document_number:
+        labels:
+          - check number
+          - reference number
+          - screening number
+          - certificate number
+      issuing_body:
+        labels:
+          - department for child protection
+          - child safety
+          - south australia
+      state_or_territory:
+        labels:
+          - south australia
+          - sa
+      check_purpose:
+        labels:
+          - aged care
+          - aged care sector
+          - employment check
+

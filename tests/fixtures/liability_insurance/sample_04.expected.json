@@ -1,0 +1,18 @@
+{
+  "document_type": "liability_insurance",
+  "fields": {
+    "full_name": "Community Helpers Association",
+    "policy_number": "PLI334455",
+    "cover_type": "Public liability",
+    "liability_limit": "$20 million",
+    "issue_date": "20/03/2026",
+    "expiry_date": "20/03/2027",
+    "issuing_body": "Budget Direct",
+    "country": "Australia"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "issuer": "budget_direct",
+    "scenario": "public_liability"
+  }
+}

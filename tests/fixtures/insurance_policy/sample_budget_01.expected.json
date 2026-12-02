@@ -1,0 +1,24 @@
+{
+  "document_type": "insurance_policy",
+  "fields": {
+    "full_name": "Ms Fatima Hassan",
+    "policy_number": "BD9988776655",
+    "cover_type": "Third party property damage",
+    "issue_date": "12/08/2026",
+    "expiry_date": "12/08/2027",
+    "vehicle_registration": "YZA 321",
+    "vehicle_year": "2014",
+    "vehicle_description": "Nissan X-Trail",
+    "vehicle_usage": "Private",
+    "liability_limit": "$20 million",
+    "basic_excess": "$700",
+    "total_premium": "$388.40",
+    "issuing_body": "Budget Direct",
+    "state_or_territory": "NSW",
+    "country": "Australia"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "scenario": "budget_direct_tppd"
+  }
+}

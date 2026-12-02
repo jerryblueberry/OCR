@@ -1,0 +1,16 @@
+{
+  "document_type": "cv",
+  "fields": {
+    "full_name": "Amelia Chen",
+    "email": "amelia.chen@example.com",
+    "phone": "0412 111 222",
+    "location": "Melbourne, VIC",
+    "languages": [
+      "English"
+    ],
+    "country": "Australia"
+  },
+  "quality": "synthetic",
+  "work_experience_min": 2,
+  "education_min": 1
+}

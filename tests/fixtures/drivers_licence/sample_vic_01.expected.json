@@ -1,0 +1,19 @@
+{
+  "document_type": "drivers_licence",
+  "fields": {
+    "full_name": "Lena Rossi",
+    "date_of_birth": "02/05/1995",
+    "document_number": "99887766",
+    "licence_class": "C",
+    "issue_date": "02/05/2021",
+    "expiry_date": "02/05/2031",
+    "country": "Australia",
+    "state_or_territory": "VIC",
+    "conditions": "None",
+    "issuing_body": "VicRoads"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "scenario": "vic_licence"
+  }
+}

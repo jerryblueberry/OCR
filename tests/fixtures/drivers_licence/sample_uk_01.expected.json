@@ -1,0 +1,17 @@
+{
+  "document_type": "drivers_licence",
+  "fields": {
+    "full_name": "Oliver Smith",
+    "date_of_birth": "15/10/1990",
+    "document_number": "SMITH901015AB9CD",
+    "issue_date": "15/10/2018",
+    "expiry_date": "15/10/2028",
+    "country": "United Kingdom",
+    "issuing_body": "DVLA"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "issuer": "dvla",
+    "scenario": "uk_stub"
+  }
+}

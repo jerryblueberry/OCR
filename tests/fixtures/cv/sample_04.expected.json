@@ -1,0 +1,14 @@
+{
+  "document_type": "cv",
+  "fields": {
+    "full_name": "Noah Brown",
+    "email": "noah.brown@example.com",
+    "languages": [
+      "English"
+    ],
+    "country": "Australia"
+  },
+  "quality": "synthetic",
+  "work_experience_min": 2,
+  "education_min": 0
+}

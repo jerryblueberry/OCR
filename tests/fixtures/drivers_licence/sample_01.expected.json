@@ -1,0 +1,15 @@
+{
+  "document_type": "drivers_licence",
+  "fields": {
+    "full_name": "Jordan Driver",
+    "date_of_birth": "09/09/1995",
+    "document_number": "12345678",
+    "licence_class": "C",
+    "expiry_date": "09/09/2028",
+    "country": "Australia",
+    "state_or_territory": "NSW",
+    "conditions": "None",
+    "issuing_body": "Transport for NSW"
+  },
+  "quality": "synthetic"
+}

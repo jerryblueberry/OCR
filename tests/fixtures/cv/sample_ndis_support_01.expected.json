@@ -1,0 +1,25 @@
+{
+  "document_type": "cv",
+  "fields": {
+    "full_name": "Amelia Brooks",
+    "email": "amelia.brooks@example.test",
+    "phone": "0400 123 781",
+    "location": "Parramatta, NSW",
+    "skills": [
+      "Personal care",
+      "Progress notes",
+      "Community access"
+    ],
+    "languages": [
+      "English",
+      "Filipino"
+    ],
+    "country": "Australia"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "scenario": "ndis_support_cv"
+  },
+  "work_experience_min": 2,
+  "education_min": 1
+}

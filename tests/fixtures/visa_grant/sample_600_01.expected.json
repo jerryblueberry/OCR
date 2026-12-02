@@ -1,0 +1,22 @@
+{
+  "document_type": "visa_grant",
+  "fields": {
+    "full_name": "Jack Thompson",
+    "date_of_birth": "28/09/1988",
+    "visa_subclass": "Visitor (subclass 600)",
+    "visa_grant_number": "3344556677889",
+    "document_number": "3344556677889",
+    "grant_date": "01/06/2026",
+    "expiry_date": "01/06/2027",
+    "passport_number": "N99887766",
+    "passport_country": "Canada",
+    "application_id": "889900112",
+    "visa_conditions": [
+      "8201"
+    ]
+  },
+  "quality": "synthetic",
+  "meta": {
+    "scenario": "visitor_600"
+  }
+}

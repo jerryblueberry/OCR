@@ -1,0 +1,16 @@
+{
+  "document_type": "training_certificate",
+  "fields": {
+    "full_name": "Joshua Mensah",
+    "qualification_title": "Infection Control",
+    "certificate_number": "IC44512",
+    "document_number": "IC44512",
+    "issue_date": "19/03/2025",
+    "issuing_body": "Metro Skills College"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "issuer": "metro_skills",
+    "scenario": "infection_control"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "document_type": "cv",
+  "fields": {
+    "full_name": "Noah Williams",
+    "email": "noah.williams@example.test",
+    "phone": "0401 882 640",
+    "location": "Adelaide, SA",
+    "skills": [
+      "Community access",
+      "Transport assistance",
+      "Meal preparation",
+      "Shift handover",
+      "Support plan compliance"
+    ],
+    "languages": [
+      "English"
+    ],
+    "country": "Australia",
+    "availability": "Saturday, Sunday and overnight shifts"
+  },
+  "quality": "synthetic",
+  "work_experience_min": 1,
+  "education_min": 1
+}

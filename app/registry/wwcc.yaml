@@ -1,0 +1,200 @@
+document_type: wwcc
+display_name: Working With Children Check
+title_phrases:
+  - working with children check
+  - working with children card
+  - working with children registration
+  - blue card
+  - ochre card
+  - working with vulnerable people
+keywords:
+  "working with children": 5
+  "working with children check": 8
+  "working with children registration": 8
+  wwcc: 4
+  wwct: 4
+  "notice number": 4
+  "registration number": 2
+  "blue card": 5
+  "ochre card": 4
+  "working with vulnerable people": 8
+  "ochre card": 8
+  wwvp: 4
+  "safe nt": 3
+  "western australia": 1
+  "new south wales": 1
+  queensland: 1
+  victoria: 1
+  tasmania: 1
+  "northern territory": 1
+  "australian capital territory": 1
+fields:
+  full_name:
+    type: person_name
+    required: true
+    labels:
+      - name
+  date_of_birth:
+    type: date
+    required: false
+    labels:
+      - date of birth
+      - dob
+  document_number:
+    type: string
+    required: true
+    labels:
+      - notice number
+      - card number
+      - registration number
+      - wwcc number
+  issue_date:
+    type: date
+    required: false
+    labels:
+      - issue date
+      - date of issue
+      - issued
+  expiry_date:
+    type: date
+    required: true
+    labels:
+      - expiry date
+      - expiry
+      - expires
+  state_or_territory:
+    type: state_or_territory
+    required: true
+    labels:
+      - western australia
+      - new south wales
+      - queensland
+      - victoria
+  country:
+    type: string
+    required: false
+  status_outcome:
+    type: string
+    required: false
+  issuing_body:
+    type: string
+    required: false
+validators:
+  - expiry_not_expired_soft
+  - dob_plausible
+confidence_threshold: 0.80
+variants:
+  - id: nsw_wwcc
+    display_name: NSW Working with Children Check
+    fingerprints:
+      - "new south wales"
+      - "office of the children's guardian"
+      - "wwc number"
+    fields:
+      document_number:
+        labels:
+          - wwc number
+          - notice number
+        pattern: "(?i)WWC?[0-9A-Z]{6,}"
+      state_or_territory:
+        labels:
+          - new south wales
+          - nsw
+    validators:
+      - expiry_not_expired_soft
+  - id: qld_blue_card
+    display_name: Queensland Blue Card
+    fingerprints:
+      - "blue card"
+      - "queensland"
+      - "blue card services"
+    fields:
+      document_number:
+        labels:
+          - card number
+          - blue card number
+      state_or_territory:
+        labels:
+          - queensland
+          - qld
+  - id: wa_wwcc
+    display_name: WA Working with Children Check
+    fingerprints:
+      - "western australia"
+      - "department of communities"
+      - "working with children check"
+    keywords:
+      "western australia": 3
+    fields:
+      document_number:
+        labels:
+          - card number
+          - notice number
+      state_or_territory:
+        labels:
+          - western australia
+          - wa
+  - id: vic_wwcc
+    display_name: Victoria Working with Children Check
+    fingerprints:
+      - "victoria"
+      - "working with children check victoria"
+    fields:
+      document_number:
+        labels:
+          - card number
+          - check number
+      state_or_territory:
+        labels:
+          - victoria
+          - vic
+  - id: tas_wwcc
+    display_name: Tasmania Working with Children Registration
+    fingerprints:
+      - "tasmania"
+      - "working with children registration"
+      - "consumer building and occupational services"
+    fields:
+      document_number:
+        labels:
+          - registration number
+          - wwct
+        pattern: "(?i)WWCT?[0-9A-Z\\-]{5,}"
+      state_or_territory:
+        labels:
+          - tasmania
+          - tas
+  - id: act_wwvp
+    display_name: ACT Working with Vulnerable People
+    fingerprints:
+      - "working with vulnerable people"
+      - "australian capital territory"
+      - "access canberra"
+      - "wwvp"
+    fields:
+      document_number:
+        labels:
+          - registration number
+          - wwvp
+        pattern: "(?i)WWVP[0-9A-Z\\-]{4,}"
+      state_or_territory:
+        labels:
+          - australian capital territory
+          - act
+  - id: nt_ochre
+    display_name: NT Ochre Card
+    fingerprints:
+      - "ochre card"
+      - "northern territory"
+      - "safe nt"
+    fields:
+      document_number:
+        labels:
+          - card number
+          - ochre
+        pattern: "(?i)OC[- ]?[0-9A-Z]{4,}"
+      state_or_territory:
+        labels:
+          - northern territory
+          - nt
+

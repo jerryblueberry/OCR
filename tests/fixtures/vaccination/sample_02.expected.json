@@ -1,0 +1,16 @@
+{
+  "document_type": "vaccination",
+  "fields": {
+    "full_name": "Noah Williams",
+    "date_of_birth": "05/05/1985",
+    "vaccine_name": "Dose 1 Vaccine FLUAD QUAD",
+    "dose_number": "1",
+    "issuing_body": "Services Australia",
+    "vaccination_date": "20/04/2025"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "issuer": "air",
+    "scenario": "influenza"
+  }
+}

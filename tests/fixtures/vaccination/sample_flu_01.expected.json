@@ -1,0 +1,15 @@
+{
+  "document_type": "vaccination",
+  "fields": {
+    "full_name": "Noah Williams",
+    "date_of_birth": "05/05/1985",
+    "vaccine_name": "AFLURIA",
+    "dose_number": "1",
+    "issuing_body": "Services Australia",
+    "vaccination_date": "12/04/2026"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "scenario": "flu_shot"
+  }
+}

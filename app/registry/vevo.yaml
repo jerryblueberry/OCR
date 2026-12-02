@@ -1,0 +1,94 @@
+document_type: vevo
+display_name: VEVO Visa Entitlement
+title_phrases:
+  - visa entitlement verification online
+  - vevo
+  - visa details
+keywords:
+  vevo: 8
+  "visa entitlement": 6
+  "visa details": 4
+  "work entitlements": 4
+  "visa subclass": 5
+  "visa grant number": 4
+fields:
+  full_name:
+    type: person_name
+    required: true
+    normaliser: person_name
+    labels:
+      - family name
+      - given names
+      - name
+  date_of_birth:
+    type: date
+    required: false
+    normaliser: date_au
+    labels:
+      - date of birth
+  visa_subclass:
+    type: string
+    required: true
+    labels:
+      - visa subclass
+      - subclass
+    pattern: "\\b\\d{3}\\b"
+  visa_grant_number:
+    type: string
+    required: false
+    normaliser: document_number
+    labels:
+      - visa grant number
+      - grant number
+  document_number:
+    type: string
+    required: false
+    normaliser: document_number
+    derive: visa_grant_number
+    labels:
+      - visa grant number
+      - transaction reference
+  passport_number:
+    type: string
+    required: false
+    labels:
+      - passport
+  visa_status:
+    type: string
+    required: false
+    labels:
+      - visa status
+      - status
+  status_outcome:
+    type: string
+    required: false
+    labels:
+      - visa status
+      - status
+  expiry_date:
+    type: date
+    required: false
+    normaliser: date_au
+    labels:
+      - visa expiry
+      - expiry
+      - must leave by
+  work_entitlements:
+    type: string
+    required: false
+    labels:
+      - work entitlements
+  visa_conditions:
+    type: string
+    required: false
+    labels:
+      - conditions
+      - work entitlements
+  country:
+    type: string
+    required: false
+    labels:
+      - australia
+validators:
+  - expiry_not_expired_soft
+confidence_threshold: 0.75

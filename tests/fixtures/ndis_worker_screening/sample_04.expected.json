@@ -1,0 +1,13 @@
+{
+  "document_type": "ndis_worker_screening",
+  "fields": {
+    "full_name": "Grace Mwangi Kalui",
+    "worker_screening_id": "71142831",
+    "document_number": "71142831",
+    "issue_date": "29/02/2024",
+    "expiry_date": "27/02/2029",
+    "state_or_territory": "WA",
+    "issuing_body": "NDIS Worker Screening Unit"
+  },
+  "quality": "synthetic"
+}

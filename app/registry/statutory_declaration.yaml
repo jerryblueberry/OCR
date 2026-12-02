@@ -1,0 +1,72 @@
+document_type: statutory_declaration
+display_name: Statutory Declaration
+title_phrases:
+  - statutory declaration
+  - commonwealth of australia statutory declaration
+  - statutory declaration under the statutory declarations act
+keywords:
+  "statutory declaration": 8
+  "commonwealth of australia": 3
+  "solemnly and sincerely declare": 5
+  "declared at": 3
+  "before me": 2
+  "justice of the peace": 2
+  "precluding offences": 2
+fields:
+  full_name:
+    type: person_name
+    required: true
+    normaliser: person_name
+    labels:
+      - name
+      - full name
+      - i
+      - declarant
+  declaration_date:
+    type: date
+    required: false
+    normaliser: date_au
+    labels:
+      - declared
+      - declared on
+      - date
+      - dated
+  issue_date:
+    type: date
+    required: false
+    normaliser: date_au
+    derive: declaration_date
+    labels:
+      - declared
+      - date
+  witness_name:
+    type: person_name
+    required: false
+    labels:
+      - before me
+      - witness
+      - justice of the peace
+      - authorised witness
+  matters_declared:
+    type: string
+    required: false
+    labels:
+      - declare
+      - never been convicted
+      - precluding
+  purpose:
+    type: string
+    required: false
+    labels:
+      - pending
+      - overseas
+      - permanent resident
+      - citizen of another country
+  country:
+    type: string
+    required: false
+    labels:
+      - australia
+validators:
+  - dob_plausible
+confidence_threshold: 0.70

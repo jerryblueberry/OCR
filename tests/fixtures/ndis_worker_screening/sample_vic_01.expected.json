@@ -1,0 +1,18 @@
+{
+  "document_type": "ndis_worker_screening",
+  "fields": {
+    "full_name": "Liam Oconnor",
+    "date_of_birth": "30/11/1989",
+    "worker_screening_id": "VICNDIS889900",
+    "document_number": "VICNDIS889900",
+    "issue_date": "01/09/2023",
+    "expiry_date": "01/09/2028",
+    "state_or_territory": "VIC",
+    "issuing_body": "Victoria"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "issuer": "vic_wsu",
+    "scenario": "cleared_vic"
+  }
+}

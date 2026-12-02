@@ -1,0 +1,15 @@
+{
+  "document_type": "training_certificate",
+  "fields": {
+    "full_name": "Samuel Green",
+    "qualification_title": "Hand Hygiene",
+    "certificate_number": "HH99112",
+    "document_number": "HH99112",
+    "issue_date": "11/01/2026",
+    "issuing_body": "Hand Hygiene Australia"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "scenario": "hand_hygiene"
+  }
+}

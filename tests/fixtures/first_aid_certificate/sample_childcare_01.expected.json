@@ -1,0 +1,18 @@
+{
+  "document_type": "first_aid_certificate",
+  "fields": {
+    "full_name": "Amelia Brooks",
+    "unit_codes": [
+      "HLTAID012",
+      "HLTAID009"
+    ],
+    "issue_date": "02/03/2025",
+    "issuing_body": "FirstAid Pro",
+    "certificate_number": "SOA-CHILD-441"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "issuer": "firstaid_rto",
+    "scenario": "hltaid012"
+  }
+}

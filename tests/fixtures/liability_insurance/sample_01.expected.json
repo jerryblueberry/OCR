@@ -1,0 +1,14 @@
+{
+  "document_type": "liability_insurance",
+  "fields": {
+    "full_name": "Jane Doe",
+    "policy_number": "PL998877",
+    "cover_type": "Public liability and professional indemnity",
+    "liability_limit": "$20000000",
+    "issue_date": "01/07/2025",
+    "expiry_date": "01/07/2026",
+    "issuing_body": "Example Underwriting Agency",
+    "country": "Australia"
+  },
+  "quality": "synthetic"
+}

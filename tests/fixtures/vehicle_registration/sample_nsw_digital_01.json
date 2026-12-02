@@ -1,0 +1,10 @@
+{
+  "hinted_document_type": "vehicle_registration",
+  "quality": "digital_pdf",
+  "meta": {
+    "issuer": "nsw",
+    "scenario": "nsw_digital_official_sample",
+    "source": "service_nsw_sample_DCS_00271"
+  },
+  "text": "The digital Certificate of Registration shows NSW vehicle registration details current on the date it was produced.\nCertificate of Registration\nDetails as at 12 November 2021 10:45 AM\nNumber plate XJ10RW\nYear / Colour / Make / Model / Shape 2020 WHITE HINO 30007B TABLE TOP WITH FITTINGS\nRegistration start date 12 November 2021\nRegistration expiry date 11 November 2022\nRegistered operator details\nName Steve Citizen\nGaraging address 47 Waratah St Randwick NSW 2031\nThis certificate of registration identifies the registered operator of this vehicle, it is not proof of vehicle ownership.\n"
+}

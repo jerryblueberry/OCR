@@ -1,0 +1,16 @@
+{
+  "document_type": "training_certificate",
+  "fields": {
+    "full_name": "Fatima Hassan",
+    "qualification_title": "Medication Administration",
+    "certificate_number": "MED99821",
+    "document_number": "MED99821",
+    "issue_date": "08/02/2025",
+    "issuing_body": "CareSkills"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "issuer": "careskills",
+    "scenario": "medication_admin"
+  }
+}

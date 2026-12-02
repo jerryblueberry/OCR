@@ -1,0 +1,24 @@
+{
+  "document_type": "cv",
+  "fields": {
+    "full_name": "Alex Taylor",
+    "email": "alex.taylor@example.test",
+    "phone": "0412 999 888",
+    "location": "Melbourne, VIC",
+    "skills": [
+      "Clinical documentation",
+      "Medication administration",
+      "Wound care"
+    ],
+    "languages": [
+      "English"
+    ],
+    "country": "Australia"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "scenario": "nurse_cv"
+  },
+  "work_experience_min": 1,
+  "education_min": 1
+}

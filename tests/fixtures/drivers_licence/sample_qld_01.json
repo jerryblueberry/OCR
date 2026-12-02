@@ -1,0 +1,6 @@
+{
+  "text": "QUEENSLAND DRIVER LICENCE Transport and Main Roads Name SAMUEL GREEN Date of Birth 22 Apr 1988 Licence Number QLD998877 Licence Class C,R Date of Issue 22 Apr 2022 Date of Expiry 22 Apr 2029 Conditions None Address 5 Queen Street BRISBANE QLD 4000",
+  "hinted_document_type": "drivers_licence",
+  "quality": "synthetic",
+  "meta": {"issuer": "qld_tmr", "scenario": "multi_class"}
+}

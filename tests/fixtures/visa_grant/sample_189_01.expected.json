@@ -1,0 +1,22 @@
+{
+  "document_type": "visa_grant",
+  "fields": {
+    "full_name": "Oliver Brown",
+    "date_of_birth": "17/08/1993",
+    "visa_subclass": "on 12 March 2026. Application",
+    "visa_grant_number": "6677889900112",
+    "document_number": "6677889900112",
+    "grant_date": "12/03/2026",
+    "expiry_date": "12/03/2031",
+    "passport_number": "LA998877",
+    "passport_country": "New Zealand",
+    "application_id": "554433221",
+    "visa_conditions": [
+      "Visa Conditions"
+    ]
+  },
+  "quality": "synthetic",
+  "meta": {
+    "scenario": "skilled_189"
+  }
+}

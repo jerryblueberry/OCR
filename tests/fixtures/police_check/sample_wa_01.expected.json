@@ -1,0 +1,17 @@
+{
+  "document_type": "police_check",
+  "fields": {
+    "full_name": "Fatima Hassan",
+    "date_of_birth": "08/01/1990",
+    "document_number": "WAPC334455",
+    "afp_reference": "National",
+    "issue_date": "03/03/2025",
+    "issuing_body": "WA Police Force",
+    "state_or_territory": "WA"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "issuer": "wa_police",
+    "scenario": "state_certificate"
+  }
+}

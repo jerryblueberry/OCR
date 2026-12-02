@@ -1,0 +1,21 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+uploads/
+reports/
+# Local scratch / team-made specimen PDFs (not for the public repo)
+tmp/
+
+# Real / large training data — keep templates & SOURCE.md only
+training_data/aecuscare/**
+!training_data/aecuscare/.gitkeep
+training_data/annotations/**
+!training_data/annotations/.gitkeep
+training_data/splits/**
+!training_data/splits/.gitkeep
+training_data/public_datasets/**
+!training_data/public_datasets/**/
+!training_data/public_datasets/**/SOURCE.md

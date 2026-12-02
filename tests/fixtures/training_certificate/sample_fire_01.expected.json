@@ -1,0 +1,16 @@
+{
+  "document_type": "training_certificate",
+  "fields": {
+    "full_name": "Maya Chen",
+    "qualification_title": "Fire Safety",
+    "certificate_number": "FS22018",
+    "document_number": "FS22018",
+    "issue_date": "19/02/2026",
+    "expiry_date": "19/02/2028",
+    "issuing_body": "Workplace Safety College"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "scenario": "fire_safety"
+  }
+}

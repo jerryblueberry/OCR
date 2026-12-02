@@ -1,0 +1,102 @@
+document_type: liability_insurance
+display_name: Public Liability / Professional Indemnity
+title_phrases:
+  - certificate of currency
+  - public liability
+  - professional indemnity
+  - combined liability
+keywords:
+  "certificate of currency": 8
+  "public liability": 7
+  "professional indemnity": 7
+  "combined liability": 5
+  "limit of indemnity": 4
+  "period of insurance": 4
+fields:
+  full_name:
+    type: person_name
+    required: false
+    normaliser: person_name
+    labels:
+      - insured
+      - policyholder
+      - named insured
+  policy_number:
+    type: string
+    required: true
+    normaliser: document_number
+    labels:
+      - policy number
+      - certificate number
+  document_number:
+    type: string
+    required: false
+    labels:
+      - policy number
+  cover_type:
+    type: string
+    required: false
+    labels:
+      - public liability
+      - professional indemnity
+      - combined liability
+  liability_limit:
+    type: string
+    required: false
+    labels:
+      - limit of indemnity
+      - sum insured
+      - limit of liability
+  issue_date:
+    type: date
+    required: false
+    normaliser: date_au
+    labels:
+      - from
+      - period of insurance
+      - inception
+  expiry_date:
+    type: date
+    required: true
+    normaliser: date_au
+    labels:
+      - to
+      - expiry
+      - expires
+  issuing_body:
+    type: string
+    required: false
+    labels:
+      - insurer
+      - underwriter
+      - issued by
+  country:
+    type: string
+    required: false
+    labels:
+      - australia
+validators:
+  - expiry_not_expired_soft
+  - expiry_after_issue
+confidence_threshold: 0.75
+country_profile: AU
+variants:
+  - id: au_liability
+    display_name: Australian Certificate of Currency
+    country_profile: AU
+    fingerprints:
+      - "certificate of currency"
+      - "public liability"
+      - "professional indemnity"
+      - "limit of indemnity"
+    fields:
+      policy_number:
+        labels:
+          - policy number
+          - certificate number
+        pattern: "^[A-Z0-9]{5,24}$"
+      cover_type:
+        labels:
+          - public liability
+          - professional indemnity
+          - combined liability

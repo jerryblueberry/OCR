@@ -1,0 +1,15 @@
+{
+  "document_type": "vaccination",
+  "fields": {
+    "full_name": "Liam Oconnor",
+    "date_of_birth": "08/10/1996",
+    "vaccine_name": "PRIORIX",
+    "dose_number": "2",
+    "issuing_body": "Services Australia",
+    "vaccination_date": "18/01/2020"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "scenario": "mmr"
+  }
+}

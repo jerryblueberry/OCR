@@ -1,0 +1,17 @@
+{
+  "document_type": "passport",
+  "fields": {
+    "full_name": "White Given Names Emma Louise Nationality British Citizen",
+    "passport_number": "548877661",
+    "document_number": "548877661",
+    "nationality": "BRITISH CITIZEN",
+    "date_of_birth": "11/01/1997",
+    "issue_date": "11/01/2022",
+    "expiry_date": "11/01/2032",
+    "sex": "F"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "scenario": "uk_passport"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "document_type": "vevo",
+  "fields": {
+    "full_name": "Samuel Date Of Birth Green Given Names",
+    "date_of_birth": "03/09/1988",
+    "visa_subclass": "186",
+    "document_number": "4455667788990",
+    "expiry_date": "03/09/2030",
+    "visa_grant_number": "4455667788990",
+    "visa_status": "In effect",
+    "work_entitlements": "Unlimited"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "scenario": "ens_186"
+  }
+}

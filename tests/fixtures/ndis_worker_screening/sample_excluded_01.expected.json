@@ -1,0 +1,20 @@
+{
+  "document_type": "ndis_worker_screening",
+  "quality": "synthetic",
+  "fields": {
+    "full_name": "Casey Excluded",
+    "date_of_birth": "09/09/1985",
+    "worker_screening_id": "NDIS445566",
+    "document_number": "NDIS445566",
+    "application_number": "WORKER",
+    "status_outcome": "excluded",
+    "issue_date": "01/03/2024",
+    "expiry_date": "01/03/2029",
+    "issuing_body": "NDIS Worker Screening Unit",
+    "state_or_territory": "VIC",
+    "country": "Australia"
+  },
+  "meta": {
+    "scenario": "ndis_excluded"
+  }
+}

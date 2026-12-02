@@ -1,0 +1,155 @@
+document_type: ndis_worker_screening
+display_name: NDIS Worker Screening Check
+title_phrases:
+  - ndis worker screening check
+  - ndis worker screening clearance
+  - ndis worker screening
+  - worker screening check
+  - worker screening clearance
+keywords:
+  "ndis worker screening": 8
+  "worker screening check": 6
+  "worker screening id": 5
+  "application number": 3
+  "ndis commission": 3
+  clearance: 2
+  "screening outcome": 3
+  "eligible to work": 2
+fields:
+  full_name:
+    type: person_name
+    required: true
+    labels:
+      - applicant name
+      - worker name
+      - full name
+      - name
+  date_of_birth:
+    type: date
+    required: false
+    labels:
+      - date of birth
+      - dob
+  worker_screening_id:
+    type: string
+    required: true
+    labels:
+      - worker screening id
+      - worker screening number
+      - screening id
+      - screening number
+      - clearance number
+      - check number
+      - ndis number
+    pattern: "(?:NDIS[- ]?)?[A-Z0-9]{6,16}"
+  # Compatibility alias of worker_screening_id for generic document clients.
+  document_number:
+    type: string
+    required: false
+    derive: worker_screening_id
+    labels:
+      - worker screening id
+      - clearance number
+    pattern: "(?:NDIS[- ]?)?[A-Z0-9]{6,16}"
+  application_number:
+    type: string
+    required: false
+    labels:
+      - application number
+      - application id
+      - application no
+      - app id
+      - applicant number
+    pattern: "(?:APP[- ]?)?[A-Z0-9]{6,16}"
+  status_outcome:
+    type: string
+    required: true
+    labels:
+      - status
+      - outcome
+      - clearance status
+      - screening outcome
+      - clearance
+  issue_date:
+    type: date
+    required: false
+    labels:
+      - issue date
+      - date of issue
+      - issued
+      - decision date
+  expiry_date:
+    type: date
+    required: true
+    labels:
+      - outcome expiry date
+      - expiry date
+      - expiry
+      - valid until
+      - valid to
+      - expires
+  issuing_body:
+    type: string
+    required: false
+    labels:
+      - issued by
+      - issuing body
+      - screening unit
+  state_or_territory:
+    type: state_or_territory
+    required: false
+    labels:
+      - new south wales
+      - victoria
+      - queensland
+      - western australia
+      - south australia
+      - tasmania
+      - northern territory
+      - australian capital territory
+  country:
+    type: string
+    required: false
+    labels:
+      - country
+      - australia
+  eligible_to_work:
+    type: string
+    required: false
+    labels:
+      - eligible to work
+      - eligibility
+validators:
+  - expiry_after_issue
+  - expiry_not_expired_soft
+  - dob_plausible
+confidence_threshold: 0.80
+recovery:
+  triggers:
+    - ndis worker screening
+    - worker screening
+    - clearance number
+    - worker screening id
+    - application number
+  fields:
+    worker_screening_id:
+      strategies:
+        - name: token_match
+          psm: 7
+          pattern: "^(?:NDIS[- ]?)?[A-Z0-9]{6,16}$"
+          preprocess: [clahe, upscale2x]
+      max_attempts: 2
+    application_number:
+      strategies:
+        - name: token_match
+          psm: 7
+          pattern: "^(?:APP[- ]?)?[A-Z0-9]{6,16}$"
+          preprocess: [clahe]
+      max_attempts: 2
+    expiry_date:
+      strategies:
+        - name: digit_crop
+          psm: 7
+          whitelist: "0123456789/- "
+          preprocess: [clahe]
+      max_attempts: 2

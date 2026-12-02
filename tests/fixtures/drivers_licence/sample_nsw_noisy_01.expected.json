@@ -1,0 +1,15 @@
+{
+  "document_type": "drivers_licence",
+  "fields": {
+    "full_name": "Jrdan Driv Er",
+    "date_of_birth": "09/09/1995",
+    "document_number": "L2345678",
+    "licence_class": "C",
+    "expiry_date": "09/09/2028",
+    "conditions": "None"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "scenario": "nsw_ocr_noise"
+  }
+}

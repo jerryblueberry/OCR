@@ -1,0 +1,17 @@
+{
+  "document_type": "qualification_certificate",
+  "fields": {
+    "full_name": "Priya Nair",
+    "qualification_title": "Certificate IV in Disability CHC43121",
+    "degree_level": "Certificate IV",
+    "qualification_code": "CHC43121",
+    "certificate_number": "QUALIV8821",
+    "issue_date": "12/11/2020",
+    "issuing_body": "Westgate Education"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "issuer": "westgate",
+    "scenario": "cert_iv_disability"
+  }
+}

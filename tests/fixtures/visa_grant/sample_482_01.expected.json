@@ -1,0 +1,24 @@
+{
+  "document_type": "visa_grant",
+  "fields": {
+    "full_name": "Daniel Okoro",
+    "date_of_birth": "04/04/1990",
+    "visa_subclass": "Temporary Skill Shortage (subclass 482)",
+    "visa_grant_number": "0987654321098",
+    "document_number": "0987654321098",
+    "grant_date": "12/03/2025",
+    "expiry_date": "12/03/2028",
+    "passport_number": "A1234567",
+    "passport_country": "Nigeria",
+    "application_id": "441122334",
+    "visa_conditions": [
+      "8107",
+      "8501"
+    ]
+  },
+  "quality": "synthetic",
+  "meta": {
+    "issuer": "home_affairs",
+    "scenario": "tss_482"
+  }
+}

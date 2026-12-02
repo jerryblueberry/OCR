@@ -1,0 +1,17 @@
+{
+  "document_type": "vevo",
+  "fields": {
+    "full_name": "Fatima Date Of Birth Hassan Given Names",
+    "date_of_birth": "14/02/1990",
+    "visa_subclass": "482",
+    "document_number": "9988776655443",
+    "expiry_date": "01/08/2028",
+    "visa_grant_number": "9988776655443",
+    "visa_status": "In effect",
+    "work_entitlements": "Unlimited"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "scenario": "tss_482"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "document_type": "training_certificate",
+  "fields": {
+    "full_name": "Jack Thompson",
+    "qualification_title": "Infection Control",
+    "certificate_number": "IC77801",
+    "document_number": "IC77801",
+    "issue_date": "07/03/2026",
+    "issuing_body": "Care Training Hub"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "scenario": "infection_noisy"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "document_type": "police_check",
+  "fields": {
+    "full_name": "Priya Nair",
+    "date_of_birth": "21/06/1992",
+    "document_number": "VICPC445566",
+    "afp_reference": "National",
+    "issue_date": "08/05/2026",
+    "issuing_body": "Victoria Police",
+    "state_or_territory": "VIC"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "scenario": "vic_npc"
+  }
+}

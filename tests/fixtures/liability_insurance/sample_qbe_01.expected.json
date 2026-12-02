@@ -1,0 +1,17 @@
+{
+  "document_type": "liability_insurance",
+  "fields": {
+    "full_name": "Harbour Pathways Support",
+    "policy_number": "QBEPI889900",
+    "cover_type": "Professional indemnity",
+    "liability_limit": "$5000000",
+    "issue_date": "01/01/2026",
+    "expiry_date": "01/01/2027",
+    "issuing_body": "QBE",
+    "country": "Australia"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "scenario": "qbe_pi"
+  }
+}

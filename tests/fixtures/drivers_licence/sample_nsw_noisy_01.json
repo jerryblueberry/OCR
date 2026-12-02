@@ -1,0 +1,8 @@
+{
+  "hinted_document_type": "drivers_licence",
+  "quality": "synthetic",
+  "meta": {
+    "scenario": "nsw_ocr_noise"
+  },
+  "text": "Driver Licence New South Wa1es Name J0RDAN DRIV ER Date of Birth 09 Sep 1995 Licence Number l2345678 Licence Class C Date of Expiry 09 Sep 2028 Conditions None"
+}

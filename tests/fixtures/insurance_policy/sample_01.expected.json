@@ -1,0 +1,21 @@
+{
+  "document_type": "insurance_policy",
+  "fields": {
+    "full_name": "Mrs Grace Kalui",
+    "policy_number": "MGP346481527",
+    "cover_type": "Third party property damage",
+    "issue_date": "27/03/2026",
+    "expiry_date": "27/03/2027",
+    "vehicle_registration": "1HXH 022",
+    "vehicle_year": "2001",
+    "vehicle_description": "Mazda 323 Protege",
+    "vehicle_usage": "Private",
+    "liability_limit": "$25 million",
+    "basic_excess": "$500",
+    "total_premium": "$315.23",
+    "issuing_body": "RAC Insurance",
+    "state_or_territory": "WA",
+    "country": "Australia"
+  },
+  "quality": "synthetic"
+}

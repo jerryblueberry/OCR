@@ -1,0 +1,24 @@
+{
+  "document_type": "insurance_policy",
+  "fields": {
+    "full_name": "Mr Samuel Green",
+    "policy_number": "GIO4455667788",
+    "cover_type": "Comprehensive",
+    "issue_date": "03/09/2026",
+    "expiry_date": "03/09/2027",
+    "vehicle_registration": "456 QLD",
+    "vehicle_year": "2017",
+    "vehicle_description": "Subaru Impreza",
+    "vehicle_usage": "Private",
+    "liability_limit": "$25 million",
+    "basic_excess": "$550",
+    "total_premium": "$833.15",
+    "issuing_body": "GIO",
+    "state_or_territory": "QLD",
+    "country": "Australia"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "scenario": "gio_comprehensive"
+  }
+}

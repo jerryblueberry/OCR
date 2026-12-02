@@ -1,0 +1,15 @@
+{
+  "document_type": "vaccination",
+  "fields": {
+    "full_name": "Amelia Brooks",
+    "date_of_birth": "12/03/1994",
+    "vaccine_name": "SPIKEVAX",
+    "dose_number": "3",
+    "issuing_body": "Services Australia",
+    "vaccination_date": "15/06/2023"
+  },
+  "quality": "synthetic",
+  "meta": {
+    "scenario": "covid_booster"
+  }
+}
