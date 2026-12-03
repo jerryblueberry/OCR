@@ -23,11 +23,11 @@ Health check: `curl -s http://127.0.0.1:8001/api/v1/health`
 - **Keep secrets in `.env`** (gitignored). Do not source it into shells or paste values into logs/chats.
 - **Dev vs demo:** use `uvicorn ... --reload` only while editing code. For demos run `run-local.sh` (stable, lower CPU, no file-watcher restarts).
 
-## Auto-start
+## Sharing a demo
 
-The SAASNDIS demo launcher (`scripts/demo-share.sh` in that repo, installed at login via `scripts/demo-autostart.sh install`) starts OCR through this script when port 8001 is closed, and reuses it when it is already running. Nothing else is needed in this repo.
+The SAASNDIS demo command (`scripts/demo.sh up|down|restart` in that repo, or `ndis-demo up`) starts OCR through this script when port 8001 is closed, reuses it when already running, and stops it again on `down` only if it started it. It exposes only the web app through a Cloudflare tunnel behind nginx; OCR stays on loopback. Nothing else is needed in this repo.
 
-For Docker to be ready after a reboot, enable *OrbStack → Settings → Start at login* (or Docker Desktop's equivalent). The Postgres container is `restart: unless-stopped`.
+Docker must be running for Postgres. The container is `restart: unless-stopped`, so it returns when your Docker runtime starts (enable the runtime's start-at-login setting if you want that after a reboot).
 
 ### Where the OCR data lives
 
