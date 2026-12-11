@@ -140,10 +140,16 @@ def _build_extraction_context(
     ctx: dict = dict(existing) if isinstance(existing, dict) else {}
     hinted = hinted_document_type or None
     classified = classified_document_type or None
-    if hinted and hinted not in {"unknown"} and document_type == hinted:
+    # Prefer an explicit type_source from classification / confirm (rules|llm_confirm|…).
+    explicit = None
+    if isinstance(existing, dict):
+        explicit = existing.get("type_source")
+    if explicit in {"rules", "llm_confirm", "host_hint", "unknown"}:
+        type_source = str(explicit)
+    elif hinted and hinted not in {"unknown"} and document_type == hinted:
         type_source = "host_hint"
     elif classified and document_type == classified and document_type != "unknown":
-        type_source = "classifier"
+        type_source = "rules"
     elif document_type == "unknown" or unseen_document:
         type_source = "unknown"
     else:
@@ -287,6 +293,20 @@ async def process_document_from_url(
 
         started = time.perf_counter()
         classification = classify_document(text, hinted_document_type)
+        # Constrained LLM confirm only on close race / unknown / hint mismatch.
+        # Never invents types; on failure keeps the rules winner.
+        if use_llm and settings.ENABLE_LOCAL_LLM:
+            try:
+                from app.llm.chains.type_confirm import maybe_confirm_classification
+
+                classification = maybe_confirm_classification(
+                    text=text,
+                    classification=classification,
+                    hinted_document_type=hinted_document_type,
+                )
+            except Exception:  # noqa: BLE001 — soft-fail; keep rules result
+                classification = dict(classification)
+                classification.setdefault("type_source", "rules")
         _stage(timings, "classify", started)
         classified_type = classification["document_type"]
         document_type = classified_type
@@ -464,8 +484,17 @@ async def process_document_from_url(
         extras["use_llm"] = bool(use_llm)
         if use_llm_rag is not None:
             extras["use_llm_rag"] = bool(use_llm_rag)
+        prior_ctx = (
+            dict(extras["extraction_context"])
+            if isinstance(extras.get("extraction_context"), dict)
+            else {}
+        )
+        if classification.get("type_source"):
+            prior_ctx["type_source"] = classification.get("type_source")
+        if classification.get("type_confirm"):
+            prior_ctx["type_confirm"] = classification.get("type_confirm")
         extras["extraction_context"] = _build_extraction_context(
-            existing=extras.get("extraction_context"),
+            existing=prior_ctx,
             use_llm=bool(use_llm),
             document_type=document_type,
             hinted_document_type=hinted_document_type,

@@ -6,6 +6,8 @@ import re
 from typing import TYPE_CHECKING, Any
 
 from app.core.config import settings
+from app.extractors.canonicalise import canonicalise_fields
+from app.extractors.consistency import apply_consistency
 from app.extractors.discovery import discover_essentials, merge_discovered_into_fields
 from app.extractors.dispatch import (
     SPECIALIZED,
@@ -125,6 +127,10 @@ def extract_with_spec(
                 {w.field for w in gap_warnings if w.field}
             )
 
+    # Canonicalise OCR/discovery/gap-fill values before LLM sees them.
+    fields, canon_warnings = canonicalise_fields(active, fields, text=text)
+    warnings.extend(canon_warnings)
+
     # Optional LLM: after deterministic gap-fill. Requires env + use_llm.
     # Grounding / validators remain authoritative.
     from app.llm.fallback_service import apply_local_llm_fallback
@@ -142,9 +148,16 @@ def extract_with_spec(
     warnings.extend(llm_warnings)
     extras.update(llm_extras)
 
+    # Re-canonicalise so LLM-accepted values get the same date/name treatment.
+    fields, canon2 = canonicalise_fields(active, fields, text=text)
+    warnings.extend(canon2)
+
     if settings.ENABLE_GLOBAL_GROUNDING:
         fields, ground_warnings = apply_global_grounding(fields, text)
         warnings.extend(ground_warnings)
+
+    fields, cons_warnings = apply_consistency(active, fields, text=text)
+    warnings.extend(cons_warnings)
 
     # Phase 4: optional repair pass for still-empty ungrounded / unparseable fields.
     if use_llm and settings.ENABLE_LLM_FIELD_REPAIR and llm_fallback_allowed_safe(use_llm):
@@ -206,6 +219,10 @@ def extract_with_spec(
             if settings.ENABLE_GLOBAL_GROUNDING:
                 fields, ground2 = apply_global_grounding(fields, text)
                 warnings.extend(ground2)
+            fields, canon3 = canonicalise_fields(active, fields, text=text)
+            warnings.extend(canon3)
+            fields, cons2 = apply_consistency(active, fields, text=text)
+            warnings.extend(cons2)
 
     if settings.LLM_SHADOW_MODEL and use_llm:
         extras["llm_shadow_model"] = settings.LLM_SHADOW_MODEL.strip()

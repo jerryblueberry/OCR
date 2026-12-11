@@ -11,6 +11,10 @@ from app.core.config import settings
 from app.llm.providers.errors import LLMProviderError
 from app.llm.providers.groq_models import DEFAULT_GROQ_MODEL, GROQ_MODEL_FALLBACKS
 from app.llm.providers.json_util import parse_json_object
+from app.llm.schemas.candidate_response import (
+    LLMCandidateResponse,
+    sanitise_candidate_response,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -85,7 +89,19 @@ class GroqProvider:
                 raw = data["choices"][0]["message"]["content"]
                 if not isinstance(raw, str) or not raw.strip():
                     raise LLMProviderError("groq empty response")
-                return parse_json_object(raw)
+                parsed = parse_json_object(raw)
+                # Same Pydantic gate as the LangChain path.
+                try:
+                    model = LLMCandidateResponse.model_validate(parsed)
+                except Exception as exc:  # noqa: BLE001
+                    raise LLMProviderError("LLM response was not valid candidates") from exc
+                allowed = None
+                if isinstance(schema, dict):
+                    # Callers may pass allowed field names under schema["allowed_fields"].
+                    raw_allowed = schema.get("allowed_fields")
+                    if isinstance(raw_allowed, list):
+                        allowed = [str(x) for x in raw_allowed]
+                return sanitise_candidate_response(model, allowed_fields=allowed)
             except httpx.TimeoutException as exc:
                 raise LLMProviderError("groq timeout") from exc
             except LLMProviderError:

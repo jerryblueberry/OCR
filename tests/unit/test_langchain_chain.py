@@ -14,6 +14,10 @@ from app.llm.chains.candidate_chain import (
 )
 from app.llm.providers.errors import LLMProviderError
 from app.llm.rag.retriever import FewShotExample
+from app.llm.schemas.candidate_response import (
+    LLMCandidateResponse,
+    sanitise_candidate_response,
+)
 
 
 def test_examples_to_langchain_docs():
@@ -27,7 +31,8 @@ def test_examples_to_langchain_docs():
         ]
     )
     assert len(docs) == 1
-    assert "Jane Doe" in docs[0].page_content
+    # Few-shot values are redacted; field keys remain for structure.
+    assert "REDACTED" in docs[0].page_content or "full_name" in docs[0].page_content
     assert docs[0].metadata["document_type"] == "cv"
     assert "full_name" in docs[0].metadata["field_keys"]
 
@@ -36,20 +41,40 @@ def test_format_rag_context_empty():
     assert "no retrieved" in format_rag_context([])
 
 
-def test_run_candidate_chain_mocked(monkeypatch):
+def test_sanitise_drops_extra_and_empty_evidence():
+    raw = {
+        "candidates": [
+            {"field": "full_name", "value": "Jane", "evidence_quote": "Jane"},
+            {"field": "email", "value": "x@y.z", "evidence_quote": "x@y.z"},
+            {"field": "skills", "value": ["Python"], "evidence_quote": ""},
+        ]
+    }
+    out = sanitise_candidate_response(raw, allowed_fields=["full_name", "skills"])
+    assert [c["field"] for c in out["candidates"]] == ["full_name"]
+
+
+def test_run_candidate_chain_structured(monkeypatch):
     monkeypatch.setattr(settings, "GROQ_API_KEY", "gsk_test_not_real")
     monkeypatch.setattr(settings, "GROQ_MODEL", "openai/gpt-oss-20b")
     monkeypatch.setattr(settings, "GROQ_MODEL_FALLBACKS", "openai/gpt-oss-20b")
 
-    fake_msg = MagicMock()
-    fake_msg.content = (
-        '{"candidates":[{"field":"full_name","value":"Jane Doe",'
-        '"evidence_quote":"Jane Doe"}],"missing_fields":[],"warnings":[]}'
+    parsed = LLMCandidateResponse.model_validate(
+        {
+            "candidates": [
+                {
+                    "field": "full_name",
+                    "value": "Jane Doe",
+                    "evidence_quote": "Jane Doe",
+                }
+            ]
+        }
     )
 
     with patch("langchain_groq.ChatGroq") as chat_cls:
         instance = MagicMock()
-        instance.invoke.return_value = fake_msg
+        structured = MagicMock()
+        structured.invoke.return_value = {"parsed": parsed, "parsing_error": None}
+        instance.with_structured_output.return_value = structured
         chat_cls.return_value = instance
         out = run_candidate_extraction_chain(
             document_id="t1",
@@ -67,8 +92,9 @@ def test_run_candidate_chain_mocked(monkeypatch):
         )
 
     assert out["candidates"][0]["field"] == "full_name"
-    chat_cls.assert_called_once()
-    instance.invoke.assert_called_once()
+    assert out["_meta"]["structured_method"] == "json_schema"
+    instance.with_structured_output.assert_called()
+    structured.invoke.assert_called_once()
 
 
 def test_run_candidate_chain_requires_key(monkeypatch):

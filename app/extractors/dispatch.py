@@ -91,6 +91,11 @@ def extract_for_type(
             )
             from app.llm.fallback_service import apply_local_llm_fallback
 
+            from app.extractors.canonicalise import canonicalise_fields
+            from app.extractors.consistency import apply_consistency
+
+            fields, canon_w = canonicalise_fields(base_unknown, fields, text=text)
+            warnings.extend(canon_w)
             fields, llm_warnings, llm_extras = apply_local_llm_fallback(
                 spec=base_unknown,
                 fields=fields,
@@ -103,11 +108,15 @@ def extract_for_type(
             )
             warnings.extend(llm_warnings)
             extras.update(llm_extras)
+            fields, canon2 = canonicalise_fields(base_unknown, fields, text=text)
+            warnings.extend(canon2)
             if settings_enable_grounding():
                 from app.extractors.grounding import apply_global_grounding
 
                 fields, ground_warnings = apply_global_grounding(fields, text)
                 warnings.extend(ground_warnings)
+            fields, cons_w = apply_consistency(base_unknown, fields, text=text)
+            warnings.extend(cons_w)
             fields, warnings, extras = _maybe_llm_repair(
                 spec=base_unknown,
                 fields=fields,
@@ -155,6 +164,11 @@ def extract_for_type(
             )
             from app.llm.fallback_service import apply_local_llm_fallback
 
+            from app.extractors.canonicalise import canonicalise_fields
+            from app.extractors.consistency import apply_consistency
+
+            fields, canon_w = canonicalise_fields(fallback_spec, fields, text=text)
+            warnings.extend(canon_w)
             fields, llm_warnings, llm_extras = apply_local_llm_fallback(
                 spec=fallback_spec,
                 fields=fields,
@@ -167,11 +181,15 @@ def extract_for_type(
             )
             warnings.extend(llm_warnings)
             extras.update(llm_extras)
+            fields, canon2 = canonicalise_fields(fallback_spec, fields, text=text)
+            warnings.extend(canon2)
             if settings_enable_grounding():
                 from app.extractors.grounding import apply_global_grounding
 
                 fields, ground_warnings = apply_global_grounding(fields, text)
                 warnings.extend(ground_warnings)
+            fields, cons_w = apply_consistency(fallback_spec, fields, text=text)
+            warnings.extend(cons_w)
             fields, warnings, extras = _maybe_llm_repair(
                 spec=fallback_spec,
                 fields=fields,
@@ -315,6 +333,13 @@ def _maybe_llm_repair(
 
         fields, ground2 = apply_global_grounding(fields, text)
         warnings.extend(ground2)
+    from app.extractors.canonicalise import canonicalise_fields
+    from app.extractors.consistency import apply_consistency
+
+    fields, canon_r = canonicalise_fields(spec, fields, text=text)
+    warnings.extend(canon_r)
+    fields, cons_r = apply_consistency(spec, fields, text=text)
+    warnings.extend(cons_r)
     return fields, warnings, extras
 
 

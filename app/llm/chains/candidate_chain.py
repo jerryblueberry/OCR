@@ -13,9 +13,15 @@ from app.llm.providers.errors import LLMProviderError
 from app.llm.providers.groq_models import DEFAULT_GROQ_MODEL, GROQ_MODEL_FALLBACKS
 from app.llm.providers.json_util import parse_json_object
 from app.llm.rag.retriever import FewShotExample
-from app.llm.schemas.candidate_response import CANDIDATE_JSON_SCHEMA
+from app.llm.schemas.candidate_response import (
+    LLMCandidateResponse,
+    sanitise_candidate_response,
+)
 
 logger = logging.getLogger(__name__)
+
+# Prefer true structured output; fall back when the provider rejects the method.
+_STRUCTURED_METHODS = ("json_schema", "json_mode")
 
 
 def examples_to_langchain_docs(examples: list[FewShotExample]) -> list[Any]:
@@ -97,7 +103,64 @@ def _classify_groq_error(exc: BaseException) -> str:
         return "model_not_found"
     if "auth" in text or "401" in text or "invalid api key" in text:
         return "auth_failed"
+    if "structured" in text or "json_schema" in text or "response_format" in text:
+        return "structured_unsupported"
     return type(exc).__name__
+
+
+def _messages(system: str, user_prompt: str) -> list[Any]:
+    from langchain_core.messages import HumanMessage, SystemMessage
+
+    return [SystemMessage(content=system), HumanMessage(content=user_prompt)]
+
+
+def _invoke_structured(
+    llm: Any,
+    *,
+    system: str,
+    user_prompt: str,
+    method: str,
+) -> LLMCandidateResponse:
+    structured = llm.with_structured_output(
+        LLMCandidateResponse,
+        method=method,
+        include_raw=True,
+    )
+    result = structured.invoke(_messages(system, user_prompt))
+    if isinstance(result, LLMCandidateResponse):
+        return result
+    if isinstance(result, dict):
+        err = result.get("parsing_error")
+        if err:
+            raise LLMProviderError(f"structured parse failed: {err}")
+        parsed = result.get("parsed")
+        if isinstance(parsed, LLMCandidateResponse):
+            return parsed
+        if isinstance(parsed, dict):
+            return LLMCandidateResponse.model_validate(parsed)
+    raise LLMProviderError("structured output returned unexpected type")
+
+
+def _invoke_json_object_fallback(
+    llm: Any,
+    *,
+    system: str,
+    user_prompt: str,
+) -> LLMCandidateResponse:
+    """Last resort: json_object mode + Pydantic validate (legacy path)."""
+    message = llm.invoke(_messages(system, user_prompt))
+    raw = getattr(message, "content", None)
+    if isinstance(raw, list):
+        parts = []
+        for block in raw:
+            if isinstance(block, str):
+                parts.append(block)
+            elif isinstance(block, dict) and "text" in block:
+                parts.append(str(block["text"]))
+        raw = "".join(parts)
+    if not isinstance(raw, str) or not raw.strip():
+        raise LLMProviderError("groq empty response")
+    return LLMCandidateResponse.model_validate(parse_json_object(raw))
 
 
 def run_candidate_extraction_chain(
@@ -112,9 +175,9 @@ def run_candidate_extraction_chain(
     timeout: float = 15.0,
 ) -> dict[str, Any]:
     """
-    LangChain prompt + ChatGroq JSON, with model fallbacks.
+    LangChain + ChatGroq with structured output and model fallbacks.
 
-    Returns parsed candidate JSON plus ``_meta`` (stripped by caller if needed).
+    Returns a sanitised candidate dict plus ``_meta`` (stripped by caller if needed).
     """
     examples = list(few_shot or [])
     few_shot_payload = [
@@ -137,7 +200,6 @@ def run_candidate_extraction_chain(
     )
 
     try:
-        from langchain_core.messages import HumanMessage, SystemMessage
         from langchain_groq import ChatGroq
     except ImportError as exc:
         raise LLMProviderError("langchain-groq not installed") from exc
@@ -147,17 +209,17 @@ def run_candidate_extraction_chain(
         raise LLMProviderError("GROQ_API_KEY is not configured")
 
     # Few-shot lives once in the user prompt (scrubbed via build_candidate_prompt).
-    # Do not also inject RAG into the system message (duplicate copy-risk / tokens).
     system = (
         f"{SYSTEM_RULES}\n\n"
         "Scrubbed few-shot patterns (if any) appear in the user message only. "
         "Never copy example values — use only facts in this document's OCR. "
-        "Focus on filling allowed_fields that are still missing."
+        "Focus on filling allowed_fields that are still missing. "
+        "Every candidate must include evidence_quote copied from the OCR."
     )
 
-    _ = CANDIDATE_JSON_SCHEMA
     last_error: BaseException | None = None
     used_model: str | None = None
+    used_method: str | None = None
 
     for model_id in _model_candidates():
         llm = ChatGroq(
@@ -166,62 +228,92 @@ def run_candidate_extraction_chain(
             temperature=0.0,
             max_tokens=settings.LOCAL_LLM_MAX_TOKENS,
             timeout=timeout,
-            model_kwargs={"response_format": {"type": "json_object"}},
         )
-        try:
-            message = llm.invoke(
-                [
-                    SystemMessage(content=system),
-                    HumanMessage(content=user_prompt),
-                ]
-            )
-            used_model = model_id
-            raw = getattr(message, "content", None)
-            if isinstance(raw, list):
-                parts = []
-                for block in raw:
-                    if isinstance(block, str):
-                        parts.append(block)
-                    elif isinstance(block, dict) and "text" in block:
-                        parts.append(str(block["text"]))
-                raw = "".join(parts)
-            if not isinstance(raw, str) or not raw.strip():
-                raise LLMProviderError("groq empty response")
-            parsed = parse_json_object(raw)
-            parsed["_meta"] = {
-                "model": used_model,
-                "rag_docs": len(examples),
-                "stack": "langchain_groq",
-            }
-            if model_id != (settings.GROQ_MODEL or "").strip():
-                logger.info(
-                    "groq_model_fallback configured=%s used=%s",
-                    settings.GROQ_MODEL,
-                    used_model,
+        parsed: LLMCandidateResponse | None = None
+        for method in _STRUCTURED_METHODS:
+            try:
+                parsed = _invoke_structured(
+                    llm, system=system, user_prompt=user_prompt, method=method
                 )
-            return parsed
-        except Exception as exc:  # noqa: BLE001
-            last_error = exc
-            code = _classify_groq_error(exc)
+                used_method = method
+                break
+            except Exception as exc:  # noqa: BLE001
+                last_error = exc
+                code = _classify_groq_error(exc)
+                logger.info(
+                    "groq_structured_failed model=%s method=%s code=%s",
+                    model_id,
+                    method,
+                    code,
+                )
+                if code in {"timeout", "rate_limited", "auth_failed"}:
+                    raise LLMProviderError(
+                        {
+                            "timeout": "groq timeout",
+                            "rate_limited": "groq rate limited",
+                            "auth_failed": "groq auth failed",
+                        }[code]
+                    ) from exc
+                if code == "model_not_found":
+                    parsed = None
+                    break
+                # Try next structured method.
+                continue
+
+        if parsed is None and last_error is not None:
+            # json_object + Pydantic after structured methods failed for this model.
+            try:
+                llm_json = ChatGroq(
+                    model=model_id,
+                    api_key=api_key,
+                    temperature=0.0,
+                    max_tokens=settings.LOCAL_LLM_MAX_TOKENS,
+                    timeout=timeout,
+                    model_kwargs={"response_format": {"type": "json_object"}},
+                )
+                parsed = _invoke_json_object_fallback(
+                    llm_json, system=system, user_prompt=user_prompt
+                )
+                used_method = "json_object"
+            except Exception as exc:  # noqa: BLE001
+                last_error = exc
+                code = _classify_groq_error(exc)
+                logger.info(
+                    "groq_invoke_failed model=%s code=%s",
+                    model_id,
+                    code,
+                )
+                if code == "model_not_found":
+                    continue
+                if code == "timeout":
+                    raise LLMProviderError("groq timeout") from exc
+                if code == "rate_limited":
+                    raise LLMProviderError("groq rate limited") from exc
+                if code == "auth_failed":
+                    raise LLMProviderError("groq auth failed") from exc
+                if "json" in str(exc).lower() or "validation" in str(exc).lower():
+                    continue
+                raise LLMProviderError(f"groq unavailable: {code}") from exc
+
+        if parsed is None:
+            continue
+
+        used_model = model_id
+        out = sanitise_candidate_response(parsed, allowed_fields=allowed_fields)
+        out["_meta"] = {
+            "model": used_model,
+            "rag_docs": len(examples),
+            "stack": "langchain_groq",
+            "structured_method": used_method,
+        }
+        if model_id != (settings.GROQ_MODEL or "").strip():
             logger.info(
-                "groq_invoke_failed model=%s code=%s",
-                model_id,
-                code,
+                "groq_model_fallback configured=%s used=%s",
+                settings.GROQ_MODEL,
+                used_model,
             )
-            if code == "model_not_found":
-                continue
-            if code == "timeout":
-                raise LLMProviderError("groq timeout") from exc
-            if code == "rate_limited":
-                raise LLMProviderError("groq rate limited") from exc
-            if code == "auth_failed":
-                raise LLMProviderError("groq auth failed") from exc
-            # For other errors, try next model once; else stop.
-            if "json" in str(exc).lower():
-                continue
-            raise LLMProviderError(f"groq unavailable: {code}") from exc
+        return out
 
     detail = _classify_groq_error(last_error) if last_error else "unknown"
-    # Keep message free of API key / prompt content.
     safe = re.sub(r"gsk_[A-Za-z0-9]+", "gsk_***", str(last_error or detail))[:180]
     raise LLMProviderError(f"groq unavailable: {detail} ({safe})")

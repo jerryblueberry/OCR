@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING, Any
 from app.core.config import settings
 from app.extractors.base import field as make_field
 from app.extractors.grounding import is_grounded
+from app.extractors.guardrails import apply_extraction_guardrails
 from app.llm import constants as llm_const
 from app.llm.policy import llm_fallback_allowed, rag_allowed
 from app.llm.prompts.candidate_extraction import (
@@ -331,6 +332,7 @@ def apply_local_llm_fallback(
         return fields, warnings, extras
 
     flat = " ".join((text or "").lower().split())
+    before_llm = dict(fields)
     updated = dict(fields)
     accepted: list[str] = []
     rejected: list[str] = []
@@ -407,6 +409,11 @@ def apply_local_llm_fallback(
                 message="Candidate proposed by LLM (pending validation)",
             )
         )
+
+    # Hard backstop: OCR/specialised filled fields stay frozen.
+    updated = apply_extraction_guardrails(
+        spec=spec, before_llm=before_llm, after_llm=updated
+    )
 
     extras["local_llm_accepted"] = accepted
     extras["local_llm_rejected"] = rejected

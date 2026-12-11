@@ -19,3 +19,6 @@ training_data/splits/**
 training_data/public_datasets/**
 !training_data/public_datasets/**/
 !training_data/public_datasets/**/SOURCE.md
+node_modules
+.hf-space/
+worker-configuration.d.ts
